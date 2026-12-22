@@ -351,6 +351,19 @@ footer a:hover{color:var(--peach)}
           </div>
         </div>
       </article>
+            <article class="card proj reveal" data-proj="synapse">
+        <img class="proj-img" src="assets/synapse.svg" alt="Synapse preview">
+        <div class="proj-body">
+          <h3>Synapse</h3>
+          <p class="sub">Interactive Code Architecture Visualizer</p>
+          <p>Transforms raw source code into interactive architectural mind maps and call-flow blueprints. Real-time AST parsing across C++, TypeScript, JavaScript, Python, and Go, with 4 layout algorithms — 100% client-side, zero dependencies.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">AST Parsing</span><span class="tag">SVG</span><span class="tag">Graph Layouts</span><span class="tag">Zero Dependencies</span></div>
+          <div class="proj-actions">
+            <a class="demo" href="https://nakshatraari.github.io/Synapse/" target="_blank" rel="noopener">Live Demo</a>
+            <a class="gh" href="https://github.com/Nakshatraari/Synapse" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
       <article class="card proj reveal" data-proj="faze">
         <img class="proj-img" src="assets/faze-nexus.svg" alt="FAZE-NEXUS preview">
         <div class="proj-body">
@@ -522,7 +535,11 @@ tags:["HTML","CSS","JavaScript","Simulation"],github:"https://github.com/Nakshat
 voice2learn:{kicker:"Hackathon Winner · EdTech",title:"Voice2Learn",sub:"Low-code storytelling platform",
 desc:"A low-code storytelling platform that lets users build branching, voice-narrated stories by making choices instead of writing code.",
 bullets:["Winner, Best of Honors — CVHS Hackathon","Branching story builder with no code required","Voice narration for accessibility and engagement"],
-tags:["HTML","CSS","JavaScript","Text-to-speech"],github:"https://github.com/Nakshatraari/Voice2Learn",demo:"demos/voice2learn.html"}
+tags:["HTML","CSS","JavaScript","Text-to-speech"],github:"https://github.com/Nakshatraari/Voice2Learn",demo:"demos/voice2learn.html"},
+synapse:{kicker:"Developer Tools · Visualization",title:"Synapse",sub:"Interactive Code Architecture Visualizer",
+desc:"Reading raw code line by line is like navigating a city from a list of street addresses. Synapse parses source code into classes, functions, methods, interfaces, and imports, analyzes caller-callee hierarchies, and renders an interactive SVG mind map — 100% client-side with zero runtime dependencies.",
+bullets:["Real-time AST parsing across C++, TypeScript, JavaScript, Python, and Go","4 layout algorithms: hierarchical mindmap, force-directed network, clustered architecture, call-flow DAG","Spotlight mode, collapsible symbols, step-by-step execution call tracer","Cyclomatic complexity metrics and circular dependency detection","66 automated tests; export as PNG, SVG, or JSON"],
+tags:["JavaScript","AST Parsing","SVG","Graph Layouts","Zero Dependencies"],github:"https://github.com/Nakshatraari/Synapse",demo:"https://nakshatraari.github.io/Synapse/"}
 };
 const modal=document.getElementById('modal');
 function openProj(key){const p=PROJECTS[key];if(!p)return;
