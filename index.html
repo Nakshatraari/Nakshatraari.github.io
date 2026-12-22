@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nakshatra Aripineni — Software Engineer & AI Builder</title>
+<meta name="description" content="Nakshatra Aripineni is a Computer Science student at UT Dallas building applied AI, backend systems, and production software. Seeking Summer 2027 software engineering internships.">
+<meta property="og:title" content="Nakshatra Aripineni — Portfolio">
+<meta property="og:description" content="Applied AI · Backend Systems · Production Software. CS @ UT Dallas.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --espresso:#241812; --espresso-2:#2e2019; --espresso-3:#3a2a20;
+  --cream:#f4ecdd; --cream-2:#ece0cb; --paper:#f8f3e8;
+  --terra:#c97e56; --peach:#e0a983; --sand:#b8a58c;
+  --ink:#2b1d14; --muted:#7a6a58;
+  --line:rgba(244,236,221,.14); --line-dark:rgba(43,29,20,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--espresso);color:var(--cream);font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--terra);color:var(--paper)}
+a{color:inherit;text-decoration:none}
+.serif{font-family:'Fraunces',Georgia,serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--peach);font-weight:500}
+.eyebrow .num{color:var(--sand);margin-right:14px}
+
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--terra);width:0;z-index:60}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(36,24,18,.78);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:'Fraunces',serif;font-size:1.25rem;letter-spacing:.02em}
+.logo em{color:var(--peach);font-style:italic}
+.nav-links{display:flex;gap:34px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+.nav-links a{opacity:.75;transition:.25s}
+.nav-links a:hover{opacity:1;color:var(--peach)}
+.nav-cta{border:1px solid var(--peach);color:var(--peach)!important;padding:8px 18px;border-radius:999px;opacity:1!important}
+.nav-cta:hover{background:var(--peach);color:var(--espresso)!important}
+@media(max-width:760px){.nav-links a:not(.nav-cta){display:none}}
+
+/* hero */
+.hero{padding:168px 0 90px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-180px;top:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(201,126,86,.28),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:60px;align-items:end;position:relative}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(3.2rem,8.5vw,6.4rem);line-height:1.02;letter-spacing:-.01em;margin:26px 0 8px}
+.hero h1 em{font-style:italic;color:var(--peach)}
+.hero .role{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.3rem,2.6vw,1.8rem);color:var(--sand)}
+.hero p.lede{max-width:560px;margin-top:28px;font-size:1.06rem;color:#d9cbb2}
+.hero-actions{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;border-radius:999px;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;transition:.25s;border:1px solid transparent}
+.btn-solid{background:var(--terra);color:var(--paper)}
+.btn-solid:hover{background:var(--peach);color:var(--espresso);transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(244,236,221,.35);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--peach);color:var(--peach);transform:translateY(-2px)}
+.hero-card{background:var(--cream);color:var(--ink);border-radius:4px;padding:34px 32px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.hero-card .eyebrow{color:var(--terra)}
+.hero-card h3{font-family:'Fraunces',serif;font-weight:400;font-size:1.55rem;line-height:1.25;margin:14px 0 18px}
+.hero-card ul{list-style:none;font-size:.94rem;color:#57493a}
+.hero-card li{padding:9px 0;border-top:1px solid var(--line-dark);display:flex;justify-content:space-between;gap:12px}
+.hero-card li b{font-weight:600;color:var(--ink)}
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7d9b5e;margin-right:8px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:84px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:30px 22px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:none}
+.stat .n{font-family:'Fraunces',serif;font-size:2.5rem;color:var(--peach);line-height:1}
+.stat .l{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);margin-top:9px}
+
+/* sections */
+section{padding:110px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.08;margin-top:16px}
+.sec-head h2 em{font-style:italic;color:var(--peach)}
+.sec-head p{max-width:380px;color:#cbbc9f;font-size:.98rem}
+
+/* about */
+.about{background:var(--paper);color:var(--ink)}
+.about .eyebrow{color:var(--terra)}
+.about .sec-head h2 em{color:var(--terra)}
+.about .sec-head p{color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:70px}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+.about-grid .big{font-family:'Fraunces',serif;font-size:clamp(1.5rem,2.7vw,2.05rem);line-height:1.45;font-weight:300}
+.about-grid .big em{color:var(--terra);font-style:italic}
+.about-grid p.body{margin-top:26px;color:#57493a;max-width:620px}
+.facts{border-top:1px solid var(--line-dark)}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid var(--line-dark);font-size:.95rem}
+.facts span{color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-size:.74rem;padding-top:4px}
+.facts b{font-weight:500;text-align:right}
+
+/* experience */
+.xp{border-top:1px solid var(--line)}
+.xp-row{display:grid;grid-template-columns:190px 1fr 1.25fr;gap:36px;padding:38px 10px;border-bottom:1px solid var(--line);transition:.3s;border-radius:4px}
+.xp-row:hover{background:var(--espresso-2);padding-left:22px}
+@media(max-width:900px){.xp-row{grid-template-columns:1fr;gap:10px}}
+.xp-when{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);padding-top:7px}
+.xp-role{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:400;line-height:1.25}
+.xp-org{color:var(--peach);font-size:.95rem;margin-top:5px}
+.xp-desc{color:#cbbc9f;font-size:.97rem}
+.xp-desc b{color:var(--cream);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-size:.72rem;letter-spacing:.08em;padding:5px 12px;border:1px solid rgba(244,236,221,.25);border-radius:999px;color:#d9cbb2}
+
+/* projects */
+.projects{background:var(--cream);color:var(--ink)}
+.projects .eyebrow{color:var(--terra)}
+.projects .sec-head h2 em{color:var(--terra)}
+.projects .sec-head p{color:var(--muted)}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:900px){.proj-grid{grid-template-columns:1fr}}
+.proj{border-radius:6px;padding:42px 40px;display:flex;flex-direction:column;transition:.35s;position:relative;overflow:hidden}
+.proj:hover{transform:translateY(-6px)}
+.proj.dark{background:var(--espresso-2);color:var(--cream)}
+.proj.light{background:var(--paper);border:1px solid var(--line-dark)}
+.proj .kicker{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);font-weight:600}
+.proj.dark .kicker{color:var(--peach)}
+.proj h3{font-family:'Fraunces',serif;font-weight:400;font-size:2.15rem;margin:14px 0 6px;line-height:1.12}
+.proj .sub{font-family:'Fraunces',serif;font-style:italic;color:var(--muted);font-size:1.05rem}
+.proj.dark .sub{color:var(--sand)}
+.proj p{margin-top:18px;font-size:.98rem;color:#57493a}
+.proj.dark p{color:#d9cbb2}
+.proj .metrics{display:flex;gap:34px;margin:26px 0 6px;flex-wrap:wrap}
+.proj .metrics div .n{font-family:'Fraunces',serif;font-size:1.7rem;color:var(--terra);line-height:1}
+.proj.dark .metrics div .n{color:var(--peach)}
+.proj .metrics div .l{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.proj.dark .metrics div .l{color:var(--sand)}
+.proj .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.proj.light .tag{border-color:var(--line-dark);color:#57493a}
+.proj-links{display:flex;gap:22px;margin-top:auto;padding-top:30px;font-size:.84rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.proj-links a{color:var(--terra);border-bottom:1px solid transparent;transition:.25s}
+.proj.dark .proj-links a{color:var(--peach)}
+.proj-links a:hover{border-color:currentColor}
+.more-work{margin-top:56px;border-top:1px solid var(--line-dark);padding-top:36px}
+.more-work h4{font-family:'Fraunces',serif;font-weight:400;font-size:1.4rem;margin-bottom:20px}
+.more-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:900px){.more-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.more-grid{grid-template-columns:1fr}}
+.more-card{background:var(--paper);border:1px solid var(--line-dark);border-radius:6px;padding:24px;transition:.3s;display:block}
+.more-card:hover{transform:translateY(-4px);border-color:var(--terra)}
+.more-card h5{font-family:'Fraunces',serif;font-size:1.18rem;font-weight:500}
+.more-card p{font-size:.88rem;color:var(--muted);margin-top:8px}
+.more-card span{display:inline-block;margin-top:14px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);font-weight:600}
+
+/* skills */
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 70px}
+@media(max-width:900px){.skill-grid{grid-template-columns:1fr}}
+.skill-block{padding:34px 0;border-top:1px solid var(--line)}
+.skill-block h3{font-family:'Fraunces',serif;font-weight:400;font-size:1.45rem;margin-bottom:18px}
+.skill-block h3 em{color:var(--peach);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{padding:8px 16px;border-radius:999px;background:var(--espresso-3);font-size:.87rem;color:#e6d9c0;transition:.25s;cursor:default}
+.chip:hover{background:var(--terra);color:var(--paper);transform:translateY(-2px)}
+
+/* leadership / honors */
+.lead{background:var(--paper);color:var(--ink)}
+.lead .eyebrow{color:var(--terra)}
+.lead .sec-head h2 em{color:var(--terra)}
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:900px){.lead-grid{grid-template-columns:1fr}}
+.lead-card{border:1px solid var(--line-dark);border-radius:6px;padding:38px;background:#fffdf7}
+.lead-card .when{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);font-weight:600}
+.lead-card h3{font-family:'Fraunces',serif;font-weight:400;font-size:1.6rem;margin:12px 0 4px;line-height:1.25}
+.lead-card .org{color:var(--muted);font-style:italic;font-family:'Fraunces',serif}
+.lead-card p{margin-top:16px;color:#57493a;font-size:.96rem}
+.honors{margin-top:26px;background:var(--espresso-2);color:var(--cream);border-radius:6px;padding:42px 40px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+@media(max-width:900px){.honors{grid-template-columns:1fr}}
+.honors h3{font-family:'Fraunces',serif;font-weight:300;font-size:1.9rem}
+.honors h3 em{color:var(--peach);font-style:italic}
+.honors ul{list-style:none}
+.honors li{padding:13px 0;border-top:1px solid var(--line);font-size:.97rem;color:#d9cbb2}
+.honors li b{color:var(--cream);font-weight:500}
+
+/* contact */
+.contact{text-align:center;padding:140px 0 90px;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;left:50%;bottom:-340px;transform:translateX(-50%);width:760px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(201,126,86,.3),transparent 65%)}
+.contact h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2.8rem,7vw,5.2rem);line-height:1.08;margin:24px 0 20px;position:relative}
+.contact h2 em{font-style:italic;color:var(--peach)}
+.contact p{max-width:520px;margin:0 auto;color:#cbbc9f;position:relative}
+.contact .hero-actions{justify-content:center;position:relative}
+footer{border-top:1px solid var(--line);padding:34px 0;font-size:.85rem;color:var(--sand)}
+.foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a:hover{color:var(--peach)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">Nakshatra <em>Aripineni</em></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#leadership">Leadership</a>
+      <a class="nav-cta" href="resume.html">Résumé</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Portfolio · Frisco, Texas</p>
+        <h1>Nakshatra<br><em>Aripineni</em></h1>
+        <p class="role">Software engineer building applied AI &amp; production systems</p>
+        <p class="lede">Computer Science student at UT Dallas who ships end to end — React frontends, FastAPI and Django backends, data pipelines, and the CI/CD that keeps them honest. I care about systems that are measured, tested, and actually used.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#projects">View my work ↓</a>
+          <a class="btn btn-ghost" href="resume.html">Résumé</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/nakshatraaripineni" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/Nakshatraari" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <aside class="hero-card reveal">
+        <p class="eyebrow"><span class="status-dot"></span>Now</p>
+        <h3>Seeking Summer 2027 software engineering internships</h3>
+        <ul>
+          <li><span>Focus</span><b>Applied AI · Backend · Full-stack</b></li>
+          <li><span>School</span><b>UT Dallas — B.S. Computer Science</b></li>
+          <li><span>Building</span><b>LearnLoop AI · StreamRank</b></li>
+          <li><span>Based in</span><b>Frisco, TX</b></li>
+        </ul>
+      </aside>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="n">6</div><div class="l">Engineering roles</div></div>
+      <div class="stat"><div class="n">400+</div><div class="l">Orgs served · UTD Clubs</div></div>
+      <div class="stat"><div class="n">128</div><div class="l">Tests across 3 shipped projects</div></div>
+      <div class="stat"><div class="n">45%</div><div class="l">SQL latency cut via caching</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow"><span class="num">01</span>About</p><h2>Engineer first,<br><em>builder always.</em></h2></div>
+      <p>The short version of who I am and how I work.</p>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="big">I like problems where software meets the real world — <em>forecasting live systems,</em> scoring risk, turning a target job description into a week-by-week plan to actually get there.</p>
+        <p class="body">Across research labs, campus platforms, and internships, I've built predictive models, transaction-risk backends, static-analysis tools, and production web platforms. My pattern is consistent: prototype fast, measure honestly, write the tests, ship through code review, and document what I learned. Outside the code, I mentor engineering students and help run the communities that got me here.</p>
+        <p class="body">Long term, I'm building toward founding technology that solves meaningful problems — which is why I study entrepreneurship alongside computer science and validate ideas with real users before writing production code.</p>
+      </div>
+      <div class="facts reveal">
+        <div><span>Education</span><b>B.S. Computer Science, UT Dallas</b></div>
+        <div><span>Coursework</span><b>DSA · OOP (Java/C++) · Databases &amp; SQL · Software Engineering · Linear Algebra</b></div>
+        <div><span>Interests</span><b>AI/ML · Systems · Entrepreneurship</b></div>
+        <div><span>Location</span><b>Frisco, Texas</b></div>
+        <div><span>Email</span><b><a href="mailto:nakshatraaripineni@gmail.com">nakshatraaripineni@gmail.com</a></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow"><span class="num">02</span>Experience</p><h2>Where I've<br><em>done the work.</em></h2></div>
+      <p>Research, campus production platforms, and industry-style engineering — each with something measurable shipped.</p>
+    </div>
+    <div class="xp">
+      <article class="xp-row reveal">
+        <div class="xp-when">Oct – Dec 2026</div>
+        <div><div class="xp-role">AI/ML Developer</div><div class="xp-org">IEEE</div></div>
+        <div class="xp-desc">Built an applied-AI skill-gap analyzer end to end, linking a <b>React frontend to FastAPI services and a SQL database</b>. Engineered data pipelines parsing structured JSON/CSV into personalized, sequenced career roadmaps, with automated validation and evaluation scoring.
+          <div class="tags"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">SQL</span><span class="tag">Data pipelines</span></div></div>
+      </article>
+      <article class="xp-row reveal">
+        <div class="xp-when">Sep – Dec 2026</div>
+        <div><div class="xp-role">Machine Learning Engineer</div><div class="xp-org">Google Developer Group</div></div>
+        <div class="xp-desc">Directed <b>Python/C++ predictive modeling</b> for Green Light, forecasting live system flows <b>15–60 seconds ahead</b>. Orchestrated a real-time React telemetry interface streaming operational data through REST services, backed by automated PyTest evaluation suites.
+          <div class="tags"><span class="tag">Python</span><span class="tag">C++</span><span class="tag">React</span><span class="tag">REST APIs</span><span class="tag">PyTest</span></div></div>
+      </article>
+      <article class="xp-row reveal">
+        <div class="xp-when">Oct – Dec 2026</div>
+        <div><div class="xp-role">Software Engineer</div><div class="xp-org">IBM SkillsBuild AI Experiential Learning Lab</div></div>
+        <div class="xp-desc">Architected <b>Finality</b>, a production-grade Python/Java transaction-risk backend using modular design patterns. Built scalable REST APIs over normalized PostgreSQL schemas, deployed via <b>Docker/Kubernetes</b>, shipped through GitFlow merge requests and rigorous code reviews in agile sprints.
+          <div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">Kubernetes</span></div></div>
+      </article>
+      <article class="xp-row reveal">
+        <div class="xp-when">Aug – Dec 2026</div>
+        <div><div class="xp-role">Undergraduate Student Researcher</div><div class="xp-org">RIDE Program, UT Dallas</div></div>
+        <div class="xp-desc">Researched <b>automated test generation, code-quality tooling, and maintainability at scale</b>. Prototyped Python/Java AST static-analysis tools that parse code to automate refactoring and catch defects, with documented benchmarks and reproducible evaluation methods.
+          <div class="tags"><span class="tag">AST analysis</span><span class="tag">Static analysis</span><span class="tag">Research</span></div></div>
+      </article>
+      <article class="xp-row reveal">
+        <div class="xp-when">Sep – Dec 2026</div>
+        <div><div class="xp-role">Full Stack Developer</div><div class="xp-org">Nebula Labs</div></div>
+        <div class="xp-desc">Engineered the <b>UTD Clubs production platform serving 400+ organizations</b> with React, TypeScript, Node.js, and PostgreSQL. Deployed an in-memory caching layer that <b>slashed SQL query latency by 45%</b>, shipping features end to end through branches, code reviews, and CI/CD.
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Caching</span><span class="tag">CI/CD</span></div></div>
+      </article>
+      <article class="xp-row reveal">
+        <div class="xp-when">May – Aug 2026</div>
+        <div><div class="xp-role">Software Engineer Intern</div><div class="xp-org">Holy Habits</div></div>
+        <div class="xp-desc">Built, deployed, and troubleshot production <b>Python Django/Flask backend services</b> supporting DevOps workflows. Automated CI/CD with GitHub Actions and Docker, <b>cutting deployment overhead by 35% per release</b>, and processed JSON/CSV/Parquet feeds into PostgreSQL via optimized SQL and async message queues.
+          <div class="tags"><span class="tag">Django</span><span class="tag">Flask</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">Message queues</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow"><span class="num">03</span>Projects</p><h2>Selected<br><em>work.</em></h2></div>
+      <p>Production-minded builds with real tests, CI, and honest metrics — not tutorial clones. Every project links to its source.</p>
+    </div>
+    <div class="proj-grid">
+      <article class="proj dark reveal">
+        <p class="kicker">Featured · Applied AI</p>
+        <h3>LearnLoop AI</h3>
+        <p class="sub">Full-stack skill-gap analyzer</p>
+        <p>Scores your readiness against a target role, finds the gaps, and sequences a prerequisite-aware, week-by-week study roadmap with progress tracking and a readiness-delta feedback loop.</p>
+        <div class="metrics">
+          <div><div class="n">51</div><div class="l">Tests passing</div></div>
+          <div><div class="n">CI</div><div class="l">GitHub Actions</div></div>
+          <div><div class="n">Docker</div><div class="l">Containerized</div></div>
+        </div>
+        <div class="stack"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span class="tag">SQLite</span></div>
+        <div class="proj-links"><a href="https://github.com/Nakshatraari/learnloop-ai" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="proj light reveal">
+        <p class="kicker">Backend · Systems</p>
+        <h3>Field Ticket Triage</h3>
+        <p class="sub">Support ticket triage API</p>
+        <p>Routes field-service tickets by priority, queue ownership, and SLA breach risk — with confidence-scored, explainable routing, duplicate detection, concurrency handling, audit logs, and a live dashboard.</p>
+        <div class="metrics">
+          <div><div class="n">43</div><div class="l">Tests passing</div></div>
+          <div><div class="n">SLA</div><div class="l">Breach-risk routing</div></div>
+          <div><div class="n">Audit</div><div class="l">Full trail</div></div>
+        </div>
+        <div class="stack"><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">Docker</span><span class="tag">CI</span></div>
+        <div class="proj-links"><a href="https://github.com/Nakshatraari/field-ticket-triage" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="proj light reveal">
+        <p class="kicker">Security · Open Source</p>
+        <h3>File Integrity Monitor</h3>
+        <p class="sub">Tamper-evident security CLI</p>
+        <p>Detects tampering via chunked SHA-256 hashing of directory trees. Baselines are secured with HMAC signatures that fail closed; parallel hashing and caching keep it fast. Watch mode, JSON reports, script-friendly exit codes.</p>
+        <div class="metrics">
+          <div><div class="n">34</div><div class="l">Tests passing</div></div>
+          <div><div class="n">HMAC</div><div class="l">Signed baselines</div></div>
+          <div><div class="n">SHA-256</div><div class="l">Chunked hashing</div></div>
+        </div>
+        <div class="stack"><span class="tag">Python</span><span class="tag">Cryptography</span><span class="tag">CLI</span><span class="tag">CI matrix</span></div>
+        <div class="proj-links"><a href="https://github.com/Nakshatraari/file-integrity-monitor" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="proj dark reveal">
+        <p class="kicker">ML Systems · In Progress</p>
+        <h3>StreamRank</h3>
+        <p class="sub">Real-time two-stage recommendation platform</p>
+        <p>A production-minded recommender: two-tower retrieval feeding a ranking stage, benchmarked honestly against a strong item-item baseline and measured for serving latency.</p>
+        <div class="metrics">
+          <div><div class="n">0.154</div><div class="l">Recall@100 (vs 0.114 baseline)</div></div>
+          <div><div class="n">67.6ms</div><div class="l">Serving p99</div></div>
+          <div><div class="n">14</div><div class="l">Tests</div></div>
+        </div>
+        <div class="stack"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Two-tower retrieval</span><span class="tag">Ranking</span></div>
+        <div class="proj-links"><a href="https://github.com/Nakshatraari/streamrank" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+    </div>
+
+    <div class="more-work reveal">
+      <h4>More from the lab &amp; hackathons</h4>
+      <div class="more-grid">
+        <a class="more-card" href="https://github.com/Nakshatraari/FAZE-NEXUS" target="_blank" rel="noopener"><h5>FAZE-NEXUS</h5><p>Personality-aware AI companion — React, Vite, FastAPI, Gemini, Supabase.</p><span>GitHub ↗</span></a>
+        <a class="more-card" href="https://github.com/Nakshatraari/codeguard-ai" target="_blank" rel="noopener"><h5>CodeGuard AI</h5><p>AI-powered multi-language code review and security analysis.</p><span>GitHub ↗</span></a>
+        <a class="more-card" href="https://github.com/Nakshatraari/BuildHerFinance" target="_blank" rel="noopener"><h5>BuildHer Finance</h5><p>Startup &amp; financial-literacy simulator — Best Business Innovation winner.</p><span>GitHub ↗</span></a>
+        <a class="more-card" href="https://github.com/Nakshatraari/Voice2Learn" target="_blank" rel="noopener"><h5>Voice2Learn</h5><p>Low-code storytelling platform — Best of Honors winner.</p><span>GitHub ↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow"><span class="num">04</span>Technical Skills</p><h2>The<br><em>toolkit.</em></h2></div>
+      <p>Grouped the way I actually use them — models, languages, infrastructure, and engineering practice.</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-block reveal"><h3>AI / ML <em>&amp; Data</em></h3><div class="chips">
+        <span class="chip">PyTorch</span><span class="chip">scikit-learn</span><span class="chip">Predictive Modeling</span><span class="chip">Model Evaluation</span><span class="chip">Data Pipelines</span><span class="chip">PostgreSQL</span><span class="chip">SQLite</span><span class="chip">JSON / CSV / Parquet</span></div></div>
+      <div class="skill-block reveal"><h3>Languages <em>&amp; Frameworks</em></h3><div class="chips">
+        <span class="chip">Python</span><span class="chip">Java</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">C++</span><span class="chip">SQL</span><span class="chip">HTML / CSS</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">FastAPI</span><span class="chip">Django / Flask</span></div></div>
+      <div class="skill-block reveal"><h3>Backend, APIs <em>&amp; DevOps</em></h3><div class="chips">
+        <span class="chip">REST APIs</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">GitHub Actions</span><span class="chip">GitLab CI</span><span class="chip">Git / GitFlow</span><span class="chip">Message Queues</span><span class="chip">Caching</span></div></div>
+      <div class="skill-block reveal"><h3>Software <em>Engineering</em></h3><div class="chips">
+        <span class="chip">Prototyping &amp; Iteration</span><span class="chip">Testing (PyTest / JUnit)</span><span class="chip">Static Analysis</span><span class="chip">Code Reviews</span><span class="chip">Design Patterns</span><span class="chip">Agile</span><span class="chip">SDLC</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="lead" id="leadership">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow"><span class="num">05</span>Leadership &amp; Honors</p><h2>Beyond<br><em>the code.</em></h2></div>
+      <p>Mentoring, community, and a couple of trophies from the hackathon circuit.</p>
+    </div>
+    <div class="lead-grid">
+      <article class="lead-card reveal">
+        <p class="when">Sep – Dec 2026</p>
+        <h3>Mentoring Team Manager</h3>
+        <p class="org">Women Mentoring Women in Engineering (WMWE)</p>
+        <p>Led a cohort of 5+ students through hands-on workshops and structured mentoring in Python, Java, SQL, and Git — guiding peers through collaboration, rigorous code reviews, and systematic problem-solving on real projects.</p>
+      </article>
+      <article class="lead-card reveal">
+        <p class="when">Aug – Dec 2026</p>
+        <h3>Industry Committee Officer</h3>
+        <p class="org">Society of Women Engineers (SWE)</p>
+        <p>Coordinated corporate workshops and networking connecting 50+ engineering students with industry professionals, managing event logistics and partner communications across software and manufacturing engineering.</p>
+      </article>
+    </div>
+    <div class="honors reveal">
+      <h3>Honors <em>&amp; awards</em></h3>
+      <ul>
+        <li><b>Winner, Best Business Innovation</b> — EmpowerHer Roseville Hackathon (BuildHer Finance), Jul 2025</li>
+        <li><b>Winner, Best of Honors</b> — CVHS Hackathon (Voice2Learn), Jul 2025</li>
+        <li><b>Finalist</b> — Unity &amp; CADpossible Hackathons</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow reveal">06 · Contact</p>
+    <h2 class="reveal">Let's build<br><em>something real.</em></h2>
+    <p class="reveal">I'm looking for Summer 2027 software engineering internships and always happy to talk applied AI, backend systems, or a hard problem worth solving.</p>
+    <div class="hero-actions reveal">
+      <a class="btn btn-solid" href="mailto:nakshatraaripineni@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/nakshatraaripineni" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/Nakshatraari" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-ghost" href="resume.html">Résumé</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2026 Nakshatra Aripineni · Frisco, TX</span>
+    <span><a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+</script>
+</body>
+</html>
