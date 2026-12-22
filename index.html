@@ -174,7 +174,7 @@ section.alt{background:var(--bg-2)}
 footer{background:var(--dark-2);color:var(--sand);padding:34px 0;font-size:.86rem}
 .foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a:hover{color:var(--peach)}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal{opacity:1;transform:none}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
@@ -201,7 +201,7 @@ footer a:hover{color:var(--peach)}
       <p class="eyebrow">Portfolio</p>
       <h1>Nakshatra Aripineni</h1>
       <p class="role">Full-Stack Developer &amp; AI Engineer</p>
-      <p class="lede">Computer Science student at UT Dallas. I build applied AI and production software end to end — React frontends, FastAPI and Django backends, data pipelines, and CI/CD. My experience includes predictive modeling, transaction-risk systems, research tooling, and a campus platform serving 400+ organizations.</p>
+      <p class="lede">Computer Science student at UT Dallas with a minor in Innovation &amp; Entrepreneurship. I build applied AI and production software end to end — React frontends, FastAPI and Django backends, data pipelines, and CI/CD. My experience includes predictive modeling, transaction-risk systems, research tooling, and a campus platform serving 400+ organizations.</p>
       <div class="hero-actions">
         <a class="btn btn-solid" href="#projects">View Projects</a>
         <a class="btn btn-ghost" href="Nakshatra_Aripineni_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
@@ -214,7 +214,8 @@ footer a:hover{color:var(--peach)}
       <h3>Quick Info</h3>
       <ul>
         <li><span>Education</span><b>B.S. Computer Science, UT Dallas</b></li>
-        <li><span>Expected Graduation</span><b>May 2028</b></li>
+        <li><span>Minor</span><b>Innovation &amp; Entrepreneurship</b></li>
+        <li><span>Expected Graduation</span><b>May 2029</b></li>
         <li><span>Location</span><b>Frisco, TX</b></li>
         <li><span>Focus</span><b>Applied AI · Backend · Full-Stack</b></li>
         <li><span>Email</span><b>nakshatraaripineni@gmail.com</b></li>
@@ -514,19 +515,19 @@ const PROJECTS={
 learnloop:{kicker:"Featured · Applied AI",title:"LearnLoop AI",sub:"Full-stack skill-gap analyzer",
 desc:"An applied-AI analyzer that scores your readiness against a target role, identifies the exact skill gaps, and sequences a prerequisite-aware, week-by-week study roadmap with progress tracking.",
 bullets:["React/TypeScript frontend linked to FastAPI services","SQLite-backed roadmaps with prerequisite-aware sequencing","Assessment history and readiness-delta feedback loop","Validated by 51 tests, CI, and Docker"],
-tags:["React","TypeScript","FastAPI","SQLite","Docker"],github:"https://github.com/Nakshatraari/learnloop-ai",demo:\"demos/learnloop.html\"},
+tags:["React","TypeScript","FastAPI","SQLite","Docker"],github:"https://github.com/Nakshatraari/learnloop-ai",demo:"demos/learnloop.html"},
 triage:{kicker:"Backend · Systems",title:"Field Ticket Triage",sub:"Support ticket triage API",
 desc:"A FastAPI/SQLite triage API that routes field-service tickets by priority, queue ownership, and SLA breach risk — with confidence-scored, explainable routing decisions.",
 bullets:["Duplicate detection, concurrency handling, and full audit logs","Assignment and commenting workflows with a live dashboard","Routing quality measured through 43 tests, CI, and Docker"],
-tags:["FastAPI","SQLite","Docker","CI"],github:"https://github.com/Nakshatraari/field-ticket-triage",demo:\"demos/field-ticket-triage.html\"},
+tags:["FastAPI","SQLite","Docker","CI"],github:"https://github.com/Nakshatraari/field-ticket-triage",demo:"demos/field-ticket-triage.html"},
 fim:{kicker:"Security · Open Source",title:"File Integrity Monitor",sub:"Tamper-evident security CLI",
 desc:"An open-source Python security CLI that detects tampering via chunked SHA-256 hashing of directory trees, with baselines secured by HMAC signatures that fail closed.",
 bullets:["Parallel hashing and caching for performance","Watch mode, JSON reports, script-friendly exit codes","Validated by 34 tests across a CI matrix"],
-tags:["Python","Cryptography","CLI","CI matrix"],github:"https://github.com/Nakshatraari/file-integrity-monitor",demo:\"demos/file-integrity-monitor.html\"},
+tags:["Python","Cryptography","CLI","CI matrix"],github:"https://github.com/Nakshatraari/file-integrity-monitor",demo:"demos/file-integrity-monitor.html"},
 streamrank:{kicker:"ML Systems · In Progress",title:"StreamRank",sub:"Real-time two-stage recommendation platform",
 desc:"A production-minded recommender: two-tower retrieval feeding a ranking stage, benchmarked honestly against a strong item-item baseline and measured for serving latency.",
 bullets:["Two-tower Recall@100 of 0.154 vs 0.114 item-item baseline","Serving p99 latency of 67.6 ms","14 tests covering retrieval and ranking logic"],
-tags:["Python","PyTorch","Two-tower retrieval","Ranking"],github:"https://github.com/Nakshatraari/streamrank",demo:\"demos/streamrank.html\"},
+tags:["Python","PyTorch","Two-tower retrieval","Ranking"],github:"https://github.com/Nakshatraari/streamrank",demo:"demos/streamrank.html"},
 faze:{kicker:"AI Product · Full-Stack",title:"FAZE-NEXUS",sub:"Personality-aware AI companion",
 desc:"A personality-aware AI companion with selectable personality modes, built with React and Vite on the frontend and FastAPI, the Google Gemini SDK, and Supabase behind it.",
 bullets:["Selectable personality modes that change tone and behavior","React + Vite frontend, FastAPI backend","Google Gemini SDK for responses, Supabase for data"],
