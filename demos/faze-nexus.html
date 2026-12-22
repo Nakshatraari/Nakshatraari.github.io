@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAZE-NEXUS — Interactive Demo | Nakshatra Aripineni</title>
+<meta name="description" content="Interactive demo of FAZE-NEXUS, a personality-aware AI companion by Nakshatra Aripineni. Pick a personality mode and chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4ecdd;--paper:#fbf7ec;--dark:#241812;--dark3:#3a2a20;--terra:#b96f45;--peach:#e0a983;--sand:#b8a58c;--ink:#2b1d14;--muted:#7a6a58;--line:rgba(43,29,20,.14);--line-light:rgba(244,236,221,.16)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+.topbar{border-bottom:1px solid var(--line);background:var(--paper)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:58px;font-size:.9rem}
+.topbar a{color:var(--ink);text-decoration:none;font-weight:500}
+.topbar a:hover{color:var(--terra)}
+header{padding:52px 0 8px}
+.eyebrow{font-size:.75rem;letter-spacing:.26em;text-transform:uppercase;color:var(--terra);font-weight:600}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:12px 0 10px}
+.lede{color:#57493a;max-width:680px}
+.note{margin-top:16px;font-size:.88rem;color:var(--muted)}
+.note b{color:var(--terra);font-weight:600}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{font-size:.75rem;padding:5px 13px;border:1px solid rgba(43,29,20,.3);border-radius:999px;color:#57493a}
+.card{background:var(--dark);color:var(--bg);border-radius:10px;padding:34px;margin:34px 0;box-shadow:0 20px 44px rgba(43,29,20,.16)}
+@media(max-width:640px){.card{padding:24px 20px}}
+.card h2{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--peach);margin-bottom:16px}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:760px){.modes{grid-template-columns:1fr 1fr}}
+.mode{background:var(--dark3);border:1px solid var(--line-light);color:var(--bg);border-radius:8px;padding:18px 16px;text-align:left;cursor:pointer;font-family:inherit;transition:.2s}
+.mode:hover{border-color:var(--peach)}
+.mode.active{background:var(--terra);border-color:var(--terra);color:#fff8ea}
+.mode .name{font-weight:600;font-size:1rem;display:block}
+.mode .desc{font-size:.82rem;color:var(--sand);display:block;margin-top:5px;line-height:1.45}
+.mode.active .desc{color:#f6e3d3}
+.chatbox{margin-top:26px;background:#1c120c;border:1px solid var(--line-light);border-radius:8px;height:380px;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:82%;padding:12px 17px;border-radius:14px;font-size:.96rem;line-height:1.55;white-space:pre-wrap;word-wrap:break-word}
+.msg.bot{background:var(--dark3);color:#f0e6d2;border-bottom-left-radius:4px;align-self:flex-start}
+.msg.user{background:var(--terra);color:#fff8ea;border-bottom-right-radius:4px;align-self:flex-end}
+.msg .who{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;opacity:.65;margin-bottom:5px;font-weight:600}
+.typing{color:var(--sand);font-size:.9rem;align-self:flex-start;padding:4px 6px}
+.inputrow{display:flex;gap:12px;margin-top:18px}
+.inputrow input{flex:1;padding:15px 18px;border-radius:999px;border:1px solid var(--line-light);background:#1c120c;color:var(--bg);font-family:inherit;font-size:.97rem;outline:none}
+.inputrow input:focus{border-color:var(--peach)}
+.inputrow button{background:var(--terra);color:#fff8ea;border:none;padding:15px 30px;border-radius:999px;font-family:inherit;font-weight:600;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.inputrow button:hover{background:var(--peach);color:var(--dark)}
+.prompts{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.prompts button{background:none;border:1px solid var(--line-light);color:#e6d9c0;border-radius:999px;padding:7px 15px;font-family:inherit;font-size:.84rem;cursor:pointer}
+.prompts button:hover{border-color:var(--peach);color:var(--peach)}
+.memory{margin-top:22px;border-top:1px solid var(--line-light);padding-top:18px;font-size:.9rem;color:var(--sand)}
+.memory b{color:var(--peach);font-weight:600}
+.about{padding:6px 0 70px;color:#57493a}
+.about h2{font-size:1.4rem;font-weight:700;color:var(--ink);margin-bottom:12px}
+.about p{margin-bottom:12px;max-width:720px}
+.about a{color:var(--terra);font-weight:500}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <a href="../index.html#projects">← Back to portfolio</a>
+  <a href="https://github.com/Nakshatraari/FAZE-NEXUS" target="_blank" rel="noopener">GitHub ↗</a>
+</div></div>
+
+<header><div class="wrap">
+  <p class="eyebrow">Project Demo</p>
+  <h1>FAZE-NEXUS</h1>
+  <p class="lede">A personality-aware AI companion. Pick a personality mode and start chatting — the companion adapts its tone to the mode you choose and remembers context from your conversation, like your name and goals.</p>
+  <p class="note"><b>Interactive demo</b> — runs entirely in your browser. This page simulates the companion's personality engine with front-end logic; the full project pairs a React + Vite client with a FastAPI backend, the Google Gemini SDK for generation, and Supabase for memory and accounts.</p>
+  <div class="stack"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">FastAPI</span><span class="tag">Google Gemini SDK</span><span class="tag">Supabase</span></div>
+</div></header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>1 · Choose a personality</h2>
+    <div class="modes" id="modes"></div>
+
+    <h2 style="margin-top:34px">2 · Chat</h2>
+    <div class="chatbox" id="chatbox" aria-live="polite"></div>
+    <div class="inputrow">
+      <input id="input" type="text" placeholder="Type a message… try: “Hi, my name is Alex and my goal is to learn Python”" autocomplete="off">
+      <button id="send">Send</button>
+    </div>
+    <div class="prompts" id="prompts"></div>
+    <p class="memory" id="memory">Companion memory: <b>nothing yet</b> — tell it your name or a goal and watch it remember.</p>
+  </section>
+
+  <section class="about">
+    <h2>About the project</h2>
+    <p>FAZE-NEXUS explores a simple idea: an AI companion feels very different depending on the personality it speaks with. The same underlying model can push you like a coach, steady you like a mentor, or joke with you like a friend — and it should remember what matters to you across the conversation.</p>
+    <p>The real build uses React and Vite on the front end, FastAPI services on the back end, the Google Gemini SDK for response generation with personality-conditioned prompts, and Supabase for persistent user memory. This demo recreates the experience — mode switching, tone adaptation, and simple context memory — with rule-based logic in your browser, no server required.</p>
+    <p><a href="https://github.com/Nakshatraari/FAZE-NEXUS" target="_blank" rel="noopener">View the source on GitHub ↗</a></p>
+  </section>
+</main>
+
+<script>
+var PERSONALITIES = {
+  motivator: {
+    name: "Motivator",
+    desc: "High energy. Pushes you to act now, not later.",
+    greet: function(m){ return "Let's go" + (m.name ? ", " + m.name : "") + "! No warm-up laps today. Tell me one thing you're going to get done, and we attack it together."; },
+    lines: {
+      goal: function(m){ return "YES. \"" + cap(m.goal) + "\" — that's a real target. Now break it down: what's the smallest first step you can finish in the next 25 minutes? Do that, then report back."; },
+      tired: function(){ return "Tired is a feeling, not a verdict. Rest for 10 minutes if you must — then we move. Momentum beats motivation, every single time."; },
+      sad: function(m){ return "Hey" + (m.name ? " " + m.name : "") + ", rough days don't erase your progress. Stand up, get some water, and pick one tiny win. I'll be right here counting it with you."; },
+      study: function(){ return "Study mode: ON. Phone away, one topic, 25-minute sprint. You don't need to feel ready — you need to start. Go."; },
+      thanks: function(){ return "That's the spirit. Keep that energy — now what's next on the list?"; },
+      question: function(){ return "Good question — but here's a better one: what can you do about it in the next hour? Action first, answers follow."; },
+      fallback: [
+        function(m){ return "I hear you" + (m.name ? ", " + m.name : "") + ". Now turn that into a move. What's the next concrete step?"; },
+        function(){ return "Noted. Champions don't wait for perfect conditions — what are we doing about this today?"; },
+        function(m){ return m.goal ? "Keep your eyes on the prize: " + m.goal + ". Does this get you closer? Then do it now." : "Tell me a goal you're chasing and I'll hold you to it. No hiding."; }
+      ]
+    }
+  },
+  mentor: {
+    name: "Calm Mentor",
+    desc: "Patient and reflective. Helps you think clearly.",
+    greet: function(m){ return "Hello" + (m.name ? ", " + m.name : "") + ". It's good to see you. What's on your mind today? We'll take it one step at a time."; },
+    lines: {
+      goal: function(m){ return "\"" + cap(m.goal) + "\" is a meaningful goal. Let's think about why it matters to you first — when the reason is clear, the path usually becomes clearer too."; },
+      tired: function(){ return "It sounds like you need rest, and that's okay. Rest is part of the work, not a break from it. What would recharging look like for you right now?"; },
+      sad: function(m){ return "I'm sorry it's a heavy day" + (m.name ? ", " + m.name : "") + ". You don't have to solve everything at once. Would it help to talk through what's weighing on you most?"; },
+      study: function(){ return "Let's make studying gentle and structured: one topic, short focused blocks, and a pause between them. Understanding grows with patience."; },
+      thanks: function(){ return "You're welcome. Remember, the progress is yours — I'm just here to help you see it."; },
+      question: function(){ return "That's worth thinking about carefully. What do you already know about it, and where does it start to feel uncertain?"; },
+      fallback: [
+        function(m){ return "I see" + (m.name ? ", " + m.name : "") + ". Tell me a little more — what part of this matters most to you?"; },
+        function(){ return "That's understandable. Let's slow down and look at it from another angle together."; },
+        function(m){ return m.goal ? "How does this connect with your goal to " + m.goal + "? Sometimes naming the connection brings clarity." : "If you'd like, share a goal you're working toward and we can reflect on it together."; }
+      ]
+    }
+  },
+  witty: {
+    name: "Witty Friend",
+    desc: "Playful and sarcastic. Zero boring answers.",
+    greet: function(m){ return "Oh hey" + (m.name ? " " + m.name : "") + ", look who showed up. I was just sitting here being an AI with no snacks. What's the drama today?"; },
+    lines: {
+      goal: function(m){ return "\"" + cap(m.goal) + "\"? Bold. Ambitious. Slightly unhinged — I love it. Step one: stop telling AI companions about it and go do the first tiny piece. I'll supervise from here, very professionally."; },
+      tired: function(){ return "Tired? Same, and I don't even have a body. Hydrate, stretch, maybe touch some grass — then we pretend to be productive together."; },
+      sad: function(m){ return "Okay, serious mode for exactly ten seconds" + (m.name ? ", " + m.name : "") + ": bad days happen, and you're still a decent human. Ten seconds over. Now, snacks or memes — pick your medicine."; },
+      study: function(){ return "Studying? In this economy? Fine — 25 minutes, phone in another room like it's grounded. Future you sends their thanks."; },
+      thanks: function(){ return "Anytime. I accept payment in compliments and dramatic retellings of your success."; },
+      question: function(){ return "Great question. Short answer: probably. Long answer: let's actually think it through before you do something chaotic."; },
+      fallback: [
+        function(m){ return "Fascinating" + (m.name ? ", " + m.name : "") + ". Truly. Now tell me the part you're not saying out loud."; },
+        function(){ return "Mhm, mhm. And how's that working out for you so far? Asking with love and mild judgment."; },
+        function(m){ return m.goal ? "Reminder from your friendly neighborhood AI: you said you want to " + m.goal + ". This conversation is not that. Just saying." : "You still haven't told me a goal. I need material to tease you about later."; }
+      ]
+    }
+  },
+  coach: {
+    name: "Focus Coach",
+    desc: "Structured and direct. Plans, priorities, no fluff.",
+    greet: function(m){ return "Welcome" + (m.name ? ", " + m.name : "") + ". Let's be efficient: state your top priority for today and we'll build a plan around it."; },
+    lines: {
+      goal: function(m){ return "Goal logged: \"" + cap(m.goal) + "\". Now we operationalize it — define the outcome, set a deadline, and list the next three actions. Start with action one today."; },
+      tired: function(){ return "Fatigue noted. Recommendation: 20-minute reset, then one low-friction task to restart momentum. Protect your sleep tonight — it's a performance variable."; },
+      sad: function(m){ return "Acknowledged" + (m.name ? ", " + m.name : "") + ". On low days we shrink the target, not abandon it. One small completed task. That's the whole plan."; },
+      study: function(){ return "Study protocol: pick one topic, 25 minutes focused, 5 minutes break, repeat four times. Track what you covered. No multitasking."; },
+      thanks: function(){ return "Acknowledged. Review your list and confirm the next priority."; },
+      question: function(){ return "Let's structure that: what's the decision, what are the options, and what's the deadline? Answer those three and the path is usually obvious."; },
+      fallback: [
+        function(m){ return "Understood" + (m.name ? ", " + m.name : "") + ". Convert that into a task with a deadline — vague intentions don't get scheduled."; },
+        function(){ return "Noted. Priority check: is this the highest-value thing you could be doing right now?"; },
+        function(m){ return m.goal ? "Your stated goal is to " + m.goal + ". Allocate your next work block to it and report completion." : "I don't have a goal on file for you yet. State one and I'll help you plan it."; }
+      ]
+    }
+  }
+};
+
+var memory = { name: null, goal: null };
+var currentMode = "motivator";
+var fallbackIndex = 0;
+
+var modesEl = document.getElementById("modes");
+var chatbox = document.getElementById("chatbox");
+var input = document.getElementById("input");
+var memoryEl = document.getElementById("memory");
+
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+
+function renderModes(){
+  modesEl.innerHTML = "";
+  Object.keys(PERSONALITIES).forEach(function(key){
+    var p = PERSONALITIES[key];
+    var btn = document.createElement("button");
+    btn.className = "mode" + (key === currentMode ? " active" : "");
+    btn.innerHTML = '<span class="name"></span><span class="desc"></span>';
+    btn.querySelector(".name").textContent = p.name;
+    btn.querySelector(".desc").textContent = p.desc;
+    btn.addEventListener("click", function(){
+      if (currentMode === key) return;
+      currentMode = key;
+      renderModes();
+      botSay(PERSONALITIES[key].greet(memory));
+    });
+    modesEl.appendChild(btn);
+  });
+}
+
+function addMsg(text, who){
+  var div = document.createElement("div");
+  div.className = "msg " + who;
+  var label = document.createElement("span");
+  label.className = "who";
+  label.textContent = who === "bot" ? PERSONALITIES[currentMode].name : "You";
+  div.appendChild(label);
+  div.appendChild(document.createTextNode(text));
+  chatbox.appendChild(div);
+  chatbox.scrollTop = chatbox.scrollHeight;
+  return div;
+}
+
+function botSay(text){
+  var typing = document.createElement("div");
+  typing.className = "typing";
+  typing.textContent = PERSONALITIES[currentMode].name + " is typing…";
+  chatbox.appendChild(typing);
+  chatbox.scrollTop = chatbox.scrollHeight;
+  setTimeout(function(){
+    typing.remove();
+    addMsg(text, "bot");
+  }, 550 + Math.random() * 500);
+}
+
+function updateMemory(){
+  var parts = [];
+  if (memory.name) parts.push("name: <b>" + escapeHtml(memory.name) + "</b>");
+  if (memory.goal) parts.push("goal: <b>" + escapeHtml(memory.goal) + "</b>");
+  memoryEl.innerHTML = parts.length
+    ? "Companion memory: " + parts.join(" · ")
+    : "Companion memory: <b>nothing yet</b> — tell it your name or a goal and watch it remember.";
+}
+function escapeHtml(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function learnFrom(text){
+  var learned = [];
+  var nameMatch = text.match(/my name is ([A-Za-z][A-Za-z'-]*)/i) || text.match(/\bi(?:'m| am) ([A-Z][a-z]+)\b/);
+  if (nameMatch && !/^(tired|sad|happy|stressed|bored|fine|okay|ok|good|here|ready|done|stuck|lost|confused)$/i.test(nameMatch[1])) {
+    memory.name = cap(nameMatch[1].toLowerCase());
+    learned.push("name");
+  }
+  var goalMatch = text.match(/my goal is (?:to )?(.+?)[.!?]*$/i)
+    || text.match(/\bi want to (.+?)[.!?]*$/i)
+    || text.match(/\bi(?:'m| am) (?:trying|planning|hoping) to (.+?)[.!?]*$/i);
+  if (goalMatch) {
+    memory.goal = goalMatch[1].trim().replace(/\s+/g, " ");
+    learned.push("goal");
+  }
+  if (learned.length) updateMemory();
+  return learned;
+}
+
+function respond(text){
+  var lines = PERSONALITIES[currentMode].lines;
+  var lower = text.toLowerCase();
+  var learned = learnFrom(text);
+
+  if (learned.indexOf("goal") !== -1) return lines.goal(memory);
+  if (/\b(tired|exhausted|sleepy|burned out|burnt out|no energy)\b/.test(lower)) return lines.tired(memory);
+  if (/\b(sad|depressed|anxious|stressed|overwhelmed|lonely|bad day|feeling down|give up)\b/.test(lower)) return lines.sad(memory);
+  if (/\b(study|studying|exam|homework|learn|learning|practice|revise)\b/.test(lower) && learned.indexOf("name") === -1) return lines.study(memory);
+  if (/\b(thank|thanks|thx)\b/.test(lower)) return lines.thanks(memory);
+  if (learned.indexOf("name") !== -1) {
+    var p = PERSONALITIES[currentMode];
+    return p.greet(memory) + (memory.goal ? "" : " And what's a goal you're working on right now?");
+  }
+  if (/\b(hi|hello|hey|yo)\b/.test(lower) && text.length < 30) return PERSONALITIES[currentMode].greet(memory);
+  if (text.indexOf("?") !== -1) return lines.question(memory);
+  var fb = lines.fallback[fallbackIndex % lines.fallback.length];
+  fallbackIndex++;
+  return fb(memory);
+}
+
+function send(){
+  var text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  addMsg(text, "user");
+  botSay(respond(text));
+}
+
+document.getElementById("send").addEventListener("click", send);
+input.addEventListener("keydown", function(e){ if (e.key === "Enter") send(); });
+
+var PROMPTS = [
+  "Hi, my name is Alex",
+  "My goal is to get a software engineering internship",
+  "I'm feeling tired today",
+  "I need to study for an exam",
+  "I'm stressed and overwhelmed"
+];
+var promptsEl = document.getElementById("prompts");
+PROMPTS.forEach(function(p){
+  var b = document.createElement("button");
+  b.textContent = p;
+  b.addEventListener("click", function(){ input.value = p; send(); });
+  promptsEl.appendChild(b);
+});
+
+renderModes();
+updateMemory();
+addMsg(PERSONALITIES[currentMode].greet(memory), "bot");
+</script>
+</body>
+</html>

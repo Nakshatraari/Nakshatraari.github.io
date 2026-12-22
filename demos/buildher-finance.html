@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuildHer Finance — Interactive Demo | Nakshatra Aripineni</title>
+<meta name="description" content="Interactive demo of BuildHer Finance, a startup and financial-literacy simulator for teen girls in STEM. Winner, Best Business Innovation — EmpowerHer Roseville Hackathon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4ecdd;--paper:#fbf7ec;--dark:#241812;--dark3:#3a2a20;--terra:#b96f45;--peach:#e0a983;--sand:#b8a58c;--ink:#2b1d14;--muted:#7a6a58;--line:rgba(43,29,20,.14);--line-l:rgba(244,236,221,.16)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+.topbar{background:var(--paper);border-bottom:1px solid var(--line);padding:16px 0}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.topbar a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem}
+.topbar a:hover{color:var(--terra)}
+header{padding:52px 0 8px}
+.eyebrow{font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--terra);font-weight:600}
+h1{font-size:clamp(2.1rem,5.5vw,3.2rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:12px 0 10px}
+.sub{color:#57493a;max-width:680px}
+.note{margin-top:16px;font-size:.88rem;color:var(--muted)}
+.note a{color:var(--terra);font-weight:500;text-decoration:none}
+main{padding:34px 0 80px}
+.card{background:var(--dark);color:var(--bg);border-radius:10px;padding:36px;box-shadow:0 20px 44px rgba(43,29,20,.16)}
+@media(max-width:640px){.card{padding:26px 22px}}
+.card h2{font-size:1.45rem;font-weight:600;margin-bottom:6px}
+.card p{color:#e2d5ba;font-size:.97rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--dark3);border-radius:8px;padding:18px}
+.stat .n{font-size:1.55rem;font-weight:700;color:var(--peach);line-height:1.1}
+.stat .l{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--sand);margin-top:5px}
+.progress{height:8px;background:var(--dark3);border-radius:99px;overflow:hidden;margin:8px 0 26px}
+.progress div{height:100%;background:var(--terra);width:0;transition:width .4s}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:640px){.controls{grid-template-columns:1fr}}
+.control label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+.control .hint{font-size:.82rem;color:var(--sand);margin-bottom:10px}
+.control .val{color:var(--peach);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--terra);height:28px}
+select{width:100%;padding:11px 12px;border-radius:8px;border:1px solid var(--line-l);background:var(--dark3);color:var(--bg);font:inherit;font-size:.95rem}
+.btn{display:inline-block;background:var(--terra);color:#fbf7ec;border:none;padding:14px 30px;border-radius:999px;font:inherit;font-weight:600;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--peach);color:var(--dark)}
+.btn-ghost{background:transparent;border:1px solid rgba(244,236,221,.4);color:var(--bg)}
+.btn-ghost:hover{border-color:var(--peach);color:var(--peach);background:transparent}
+.actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.log{margin-top:28px;border-top:1px solid var(--line-l);padding-top:20px}
+.log h3{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--peach);margin-bottom:12px}
+.log ul{list-style:none;font-size:.93rem;color:#e2d5ba}
+.log li{padding:8px 0;border-top:1px solid var(--line-l)}
+.log li:first-child{border-top:none}
+.chart-box{margin-top:30px}
+.chart-box h3{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--peach);margin-bottom:14px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px;border-bottom:1px solid var(--line-l);padding-bottom:0}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.bar{width:100%;max-width:44px;background:var(--terra);border-radius:5px 5px 0 0;min-height:3px;transition:height .5s}
+.bar.neg{background:#a34a3a}
+.bar-lab{font-size:.68rem;color:var(--sand);letter-spacing:.05em}
+.legend{font-size:.8rem;color:var(--sand);margin-top:10px}
+.outcome{display:none}
+.outcome .score{font-size:3.4rem;font-weight:700;color:var(--peach);line-height:1}
+.outcome ul{margin:16px 0 0 20px;color:#e2d5ba}
+.outcome li{margin:8px 0}
+.hidden{display:none}
+footer{background:var(--dark);color:var(--sand);padding:28px 0;font-size:.86rem}
+footer a{color:var(--peach);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <a href="../index.html#projects">← Back to portfolio</a>
+  <a href="https://github.com/Nakshatraari/BuildHerFinance" target="_blank" rel="noopener">GitHub ↗</a>
+</div></div>
+
+<header><div class="wrap">
+  <p class="eyebrow">Winner · Best Business Innovation — EmpowerHer Roseville Hackathon</p>
+  <h1>BuildHer Finance</h1>
+  <p class="sub">A startup and financial-literacy simulator for teen girls in STEM. You run a small business for 6 months — set your price, marketing, and hiring each month, then decide what to do with your profit.</p>
+  <p class="note">Interactive demo — runs entirely in your browser. Source on <a href="https://github.com/Nakshatraari/BuildHerFinance" target="_blank" rel="noopener">GitHub</a>.</p>
+</div></header>
+
+<main><div class="wrap">
+  <div class="card" id="gameCard">
+    <h2 id="monthTitle">Month 1 of 6 — Your first decisions</h2>
+    <p id="monthText">You are launching <b>GlowLab</b>, a DIY STEM kit subscription box for girls. You start with $2,000 from a small grant. Each kit costs $12 to make. Make your calls for this month:</p>
+
+    <div class="stats">
+      <div class="stat"><div class="n" id="stCash">$2,000</div><div class="l">Cash</div></div>
+      <div class="stat"><div class="n" id="stCustomers">0</div><div class="l">Customers</div></div>
+      <div class="stat"><div class="n" id="stRevenue">$0</div><div class="l">Revenue so far</div></div>
+      <div class="stat"><div class="n" id="stSaved">$0</div><div class="l">Savings (emergency fund)</div></div>
+    </div>
+    <div class="progress"><div id="progBar"></div></div>
+
+    <div class="controls" id="controls">
+      <div class="control">
+        <label>Kit price: <span class="val" id="priceVal">$30</span></label>
+        <p class="hint">Each kit costs $12 to make. Higher price = more profit per kit, but fewer buyers.</p>
+        <input type="range" id="price" min="15" max="60" step="1" value="30">
+      </div>
+      <div class="control">
+        <label>Marketing spend: <span class="val" id="mktVal">$200</span></label>
+        <p class="hint">Ads and school demos bring in new customers — with diminishing returns.</p>
+        <input type="range" id="marketing" min="0" max="800" step="50" value="200">
+      </div>
+      <div class="control">
+        <label>Hiring</label>
+        <p class="hint">Helpers let you fulfill more orders each month, but cost wages.</p>
+        <select id="hiring">
+          <option value="0">Just me (max 120 orders/month)</option>
+          <option value="1">1 part-time helper — $400/mo (max 260 orders)</option>
+          <option value="2">2 helpers — $800/mo (max 450 orders)</option>
+        </select>
+      </div>
+      <div class="control">
+        <label>Profit plan</label>
+        <p class="hint">What happens to this month's profit?</p>
+        <select id="profitPlan">
+          <option value="save">Save 50% in emergency fund, keep 50% as cash</option>
+          <option value="reinvest">Reinvest: spend profit on growth (+customers next month)</option>
+          <option value="cash">Keep it all as cash</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="runBtn">Run Month 1 →</button>
+      <button class="btn btn-ghost hidden" id="resetBtn">Start over</button>
+    </div>
+
+    <div class="chart-box hidden" id="chartBox">
+      <h3>Cash by month</h3>
+      <div class="bars" id="bars"></div>
+      <p class="legend">Terracotta = cash on hand at month end. Red = negative (you are in debt).</p>
+    </div>
+
+    <div class="log hidden" id="logBox">
+      <h3>What happened</h3>
+      <ul id="logList"></ul>
+    </div>
+  </div>
+
+  <div class="card outcome" id="outcomeCard" style="margin-top:24px">
+    <h2>Your 6-month result</h2>
+    <p style="margin:18px 0 6px"><span class="score" id="finalScore">0</span> <span style="color:var(--sand)">/ 100 founder score</span></p>
+    <p id="finalVerdict"></p>
+    <h3 style="margin-top:26px;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--peach)">Lessons from your run</h3>
+    <ul id="lessons"></ul>
+    <div class="actions"><button class="btn" id="playAgainBtn">Play again</button>
+    <a class="btn btn-ghost" href="../index.html#projects" style="text-decoration:none">Back to portfolio</a></div>
+  </div>
+</div></main>
+
+<footer><div class="wrap">BuildHer Finance · Built by Nakshatra Aripineni · <a href="../index.html#projects">Portfolio</a> · <a href="https://github.com/Nakshatraari/BuildHerFinance" target="_blank" rel="noopener">GitHub</a></div></footer>
+
+<script>
+(function(){
+"use strict";
+var MONTHS=6, UNIT_COST=12;
+var state;
+var events=[
+ null,
+ {text:"A local school mentions GlowLab in its newsletter.",demand:1.25,note:"School newsletter mention: demand up 25% this month."},
+ {text:"A supplier raises material prices.",cost:15,note:"Supplier price hike: each kit now costs $15 to make this month."},
+ {text:"A customer posts an unboxing video that takes off.",demand:1.4,note:"Viral unboxing video: demand up 40% this month."},
+ {text:"A competitor launches a similar kit at $25.",demand:0.8,note:"New competitor at $25: demand down 20% this month."},
+ {text:"Holiday season — gift buyers are shopping.",demand:1.35,note:"Holiday season: demand up 35% this month."}
+];
+var $=function(id){return document.getElementById(id);};
+function money(n){return (n<0?"-$":"$")+Math.abs(Math.round(n)).toLocaleString();}
+function reset(){
+  state={month:1,cash:2000,customers:0,revenue:0,saved:0,history:[2000],growthBoost:1,log:[],totalProfit:0,stockouts:0};
+  $("outcomeCard").style.display="none";
+  $("controls").classList.remove("hidden");
+  $("runBtn").classList.remove("hidden");
+  $("resetBtn").classList.add("hidden");
+  $("chartBox").classList.add("hidden");
+  $("logBox").classList.add("hidden");
+  render();
+}
+function render(){
+  $("stCash").textContent=money(state.cash);
+  $("stCustomers").textContent=state.customers.toLocaleString();
+  $("stRevenue").textContent=money(state.revenue);
+  $("stSaved").textContent=money(state.saved);
+  $("progBar").style.width=((state.month-1)/MONTHS*100)+"%";
+  if(state.month<=MONTHS){
+    $("monthTitle").textContent="Month "+state.month+" of "+MONTHS+(state.month===1?" — Your first decisions":"");
+    var ev=events[state.month-1];
+    if(state.month>1&&ev){$("monthText").innerHTML="<b>News:</b> "+ev.text+" Adjust your plan for this month:";}
+    $("runBtn").textContent="Run Month "+state.month+" →";
+  }
+  // chart
+  var bars=$("bars");bars.innerHTML="";
+  var max=Math.max.apply(null,state.history.map(Math.abs).concat([500]));
+  state.history.forEach(function(v,i){
+    var col=document.createElement("div");col.className="bar-col";
+    var bar=document.createElement("div");bar.className="bar"+(v<0?" neg":"");
+    bar.style.height=Math.max(3,Math.abs(v)/max*118)+"px";
+    bar.title=(i===0?"Start":("Month "+i))+": "+money(v);
+    var lab=document.createElement("div");lab.className="bar-lab";lab.textContent=i===0?"Start":"M"+i;
+    col.appendChild(bar);col.appendChild(lab);bars.appendChild(col);
+  });
+  var ul=$("logList");ul.innerHTML="";
+  state.log.slice().reverse().forEach(function(line){
+    var li=document.createElement("li");li.innerHTML=line;ul.appendChild(li);
+  });
+}
+function runMonth(){
+  var price=+$("price").value, mkt=+$("marketing").value,
+      helpers=+$("hiring").value, plan=$("profitPlan").value;
+  var ev=events[state.month-1]||{};
+  var unitCost=ev.cost||UNIT_COST;
+  var demandMult=(ev.demand||1)*state.growthBoost;
+  state.growthBoost=1;
+  // demand model: base interest falls as price rises; marketing adds reach with diminishing returns
+  var priceFactor=Math.pow(30/price,1.6);
+  var organic=55*priceFactor;
+  var fromMarketing=Math.sqrt(mkt)*4.2*priceFactor;
+  var returning=state.customers*0.35; // repeat buyers
+  var demand=Math.round((organic+fromMarketing+returning)*demandMult*(0.9+Math.random()*0.2));
+  var capacity=[120,260,450][helpers];
+  var orders=Math.min(demand,capacity);
+  if(demand>capacity)state.stockouts++;
+  var revenue=orders*price;
+  var costs=orders*unitCost+mkt+helpers*400+150; // +$150 fixed costs
+  var profit=revenue-costs;
+  state.cash+=profit;
+  state.revenue+=revenue;
+  state.totalProfit+=profit;
+  var newCustomers=Math.round(orders*0.8);
+  state.customers+=newCustomers;
+  var planNote="";
+  if(profit>0&&plan==="save"){
+    var toSave=Math.round(profit*0.5);
+    state.cash-=toSave;state.saved+=toSave;
+    planNote=" You moved "+money(toSave)+" into your emergency fund.";
+  }else if(profit>0&&plan==="reinvest"){
+    state.growthBoost=1+Math.min(0.6,profit/2500);
+    planNote=" You reinvested the profit — expect about "+Math.round((state.growthBoost-1)*100)+"% more demand next month.";
+  }
+  var line="<b>Month "+state.month+":</b> "+orders+" kits sold at "+money(price)+" = "+money(revenue)+" revenue. Costs "+money(costs)+" (making kits, marketing, wages, fixed). Profit <b>"+money(profit)+"</b>. "+newCustomers+" new customers."+planNote;
+  if(demand>capacity)line+=" <b>You sold out</b> — "+(demand-capacity)+" customers wanted kits you could not fulfill. Hiring help could capture that demand.";
+  if(ev.note)line+=" ("+ev.note+")";
+  state.log.push(line);
+  state.history.push(state.cash);
+  state.month++;
+  $("chartBox").classList.remove("hidden");
+  $("logBox").classList.remove("hidden");
+  if(state.month>MONTHS){finish();}else{render();}
+}
+function finish(){
+  render();
+  $("progBar").style.width="100%";
+  $("monthTitle").textContent="Simulation complete";
+  $("monthText").textContent="Six months done. Here is how GlowLab — and your money decisions — turned out.";
+  $("controls").classList.add("hidden");
+  $("runBtn").classList.add("hidden");
+  $("resetBtn").classList.remove("hidden");
+  var netWorth=state.cash+state.saved;
+  var score=0;
+  score+=Math.max(0,Math.min(45,(netWorth-2000)/6000*45+15));      // wealth built
+  score+=Math.min(25,state.customers/12);                            // customers
+  score+=Math.min(20,state.saved/60);                                // safety net
+  score+=state.cash>=0?10:0;                                         // stayed out of debt
+  score=Math.max(0,Math.min(100,Math.round(score)));
+  $("finalScore").textContent=score;
+  var verdict;
+  if(netWorth>=8000)verdict="Outstanding. GlowLab ended with "+money(netWorth)+" in cash and savings and "+state.customers.toLocaleString()+" customers. You priced for profit, marketed with intent, and kept a safety net — that is real founder thinking.";
+  else if(netWorth>=4000)verdict="Strong run. You finished with "+money(netWorth)+" and "+state.customers.toLocaleString()+" customers — a healthy, growing business. Small tweaks to price or hiring could push it further.";
+  else if(netWorth>=2000)verdict="You survived and grew a little, ending with "+money(netWorth)+" and "+state.customers.toLocaleString()+" customers. The business works — now the game is margin: watch your price, marketing return, and capacity.";
+  else if(netWorth>=0)verdict="Tough run: you ended with "+money(netWorth)+", below your starting grant. Look at where money leaked — marketing that did not pay back, prices too low to cover costs, or wages ahead of demand.";
+  else verdict="GlowLab ended "+money(-netWorth)+" in debt. That is exactly what a simulator is for — every real founder learns these lessons somewhere. Cheaper here than in real life.";
+  $("finalVerdict").textContent=verdict;
+  var lessons=[];
+  lessons.push("<b>Margin matters:</b> at a $12 unit cost, every dollar of price is pure margin — but price too high and demand falls. The sweet spot is where profit per kit × kits sold is biggest.");
+  lessons.push("<b>Marketing has diminishing returns:</b> the first $200 brings far more customers per dollar than the next $600. Spend until a dollar of ads stops earning more than a dollar back.");
+  if(state.stockouts>0)lessons.push("<b>Capacity is a growth lever:</b> you sold out "+state.stockouts+" time(s). When demand exceeds what you can fulfill, hiring stops being a cost and starts being revenue.");
+  else lessons.push("<b>Hire ahead of demand, not behind it:</b> wages are fixed every month, so only add helpers when orders are actually hitting your capacity.");
+  if(state.saved>=500)lessons.push("<b>You built a safety net:</b> "+money(state.saved)+" saved means one bad month (a supplier hike, a competitor) would not kill the business. That is the whole point of an emergency fund.");
+  else lessons.push("<b>Save before you need it:</b> you ended with only "+money(state.saved)+" in savings. One surprise cost could have wiped out your cash — saving a slice of every profitable month is cheap insurance.");
+  lessons.push("<b>Repeat customers compound:</b> 35% of your customers came back each month. Keeping a customer is cheaper than finding a new one.");
+  $("lessons").innerHTML=lessons.map(function(l){return "<li>"+l+"</li>";}).join("");
+  $("outcomeCard").style.display="block";
+  $("outcomeCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("price").addEventListener("input",function(){$("priceVal").textContent="$"+this.value;});
+$("marketing").addEventListener("input",function(){$("mktVal").textContent="$"+this.value;});
+$("runBtn").addEventListener("click",runMonth);
+$("resetBtn").addEventListener("click",reset);
+$("playAgainBtn").addEventListener("click",function(){reset();window.scrollTo({top:0,behavior:"smooth"});});
+reset();
+})();
+</script>
+</body>
+</html>

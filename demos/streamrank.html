@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreamRank — Interactive Demo | Nakshatra Aripineni</title>
+<meta name="description" content="Interactive demo of StreamRank, a real-time two-stage recommendation platform: like a few movies and get item-item cosine-similarity recommendations in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecdd; --bg-2:#ece0cb; --paper:#fbf7ec;
+  --dark:#241812; --dark-3:#3a2a20;
+  --terra:#b96f45; --peach:#e0a983; --sand:#b8a58c;
+  --ink:#2b1d14; --muted:#7a6a58;
+  --line:rgba(43,29,20,.14); --line-light:rgba(244,236,221,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--terra);color:var(--paper)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topbar{background:var(--paper);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;justify-content:space-between;align-items:center;height:60px;gap:16px}
+.topbar a{text-decoration:none;font-size:.88rem;font-weight:500}
+.topbar a:hover{color:var(--terra)}
+.topbar .gh{color:var(--terra);font-weight:600}
+header.page{padding:56px 0 8px}
+.eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);font-weight:600}
+h1{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:14px 0 12px}
+.lede{max-width:740px;color:#57493a;font-size:1.02rem}
+.note{display:inline-block;margin-top:18px;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:.84rem;color:#57493a}
+section{padding:34px 0}
+.card{background:var(--dark);color:var(--bg);border-radius:10px;padding:32px;box-shadow:0 20px 44px rgba(43,29,20,.16)}
+@media(max-width:640px){.card{padding:24px 20px}}
+.card h2{font-size:1.35rem;font-weight:600;margin-bottom:6px}
+.card .sub{color:var(--sand);font-size:.94rem;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.2s;font-family:'Inter',sans-serif}
+.btn-solid{background:var(--terra);color:var(--paper)}
+.btn-solid:hover{background:var(--peach);color:var(--dark)}
+.btn-ghost{background:transparent;border-color:rgba(43,29,20,.35);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--terra);color:var(--terra)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.movie-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:960px){.movie-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.movie-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.movie-grid{grid-template-columns:1fr}}
+.movie{background:var(--dark);color:var(--bg);border:2px solid transparent;border-radius:10px;padding:20px;cursor:pointer;transition:.2s;text-align:left;font-family:'Inter',sans-serif;width:100%}
+.movie:hover{background:var(--dark-3);transform:translateY(-3px)}
+.movie.liked{border-color:var(--peach);background:var(--dark-3)}
+.movie .title{font-size:1.04rem;font-weight:600;line-height:1.3}
+.movie .year{color:var(--sand);font-size:.84rem;margin-top:3px}
+.movie .genres{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.7rem;letter-spacing:.06em;padding:4px 10px;border:1px solid rgba(244,236,221,.28);border-radius:999px;color:#e6d9c0}
+.movie .like-state{margin-top:14px;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sand)}
+.movie.liked .like-state{color:var(--peach)}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+@media(max-width:920px){.layout{grid-template-columns:1fr}}
+.rec-list{display:grid;gap:14px}
+.rec{background:var(--dark-3);border:1px solid var(--line-light);border-radius:10px;padding:18px 20px}
+.rec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.rec .rank{font-family:'JetBrains Mono',monospace;color:var(--peach);font-weight:600;margin-right:10px}
+.rec .title{font-weight:600;font-size:1.02rem}
+.rec .score{font-family:'JetBrains Mono',monospace;color:var(--peach);font-size:.92rem;white-space:nowrap}
+.rec .why{color:var(--sand);font-size:.88rem;margin-top:6px}
+.bar{height:6px;background:rgba(244,236,221,.14);border-radius:999px;margin-top:12px;overflow:hidden}
+.bar-fill{height:100%;background:var(--terra);border-radius:999px;transition:width .45s ease}
+.empty{color:var(--sand);border:1px dashed rgba(244,236,221,.3);border-radius:10px;padding:26px;text-align:center;font-size:.94rem}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+@media(max-width:520px){.metrics{grid-template-columns:1fr}}
+.metric{background:var(--dark-3);border:1px solid var(--line-light);border-radius:10px;padding:20px}
+.metric .n{font-size:2rem;font-weight:700;color:var(--peach);line-height:1.1}
+.metric .l{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);margin-top:6px}
+.metric p{font-size:.9rem;color:#e2d5ba;margin-top:10px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:20px 0 6px;text-align:center}
+.vs .side{background:var(--dark-3);border:1px solid var(--line-light);border-radius:10px;padding:18px 12px}
+.vs .side.win{border-color:var(--peach)}
+.vs .n{font-size:1.7rem;font-weight:700;line-height:1.1}
+.vs .win .n{color:var(--peach)}
+.vs .l{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sand);margin-top:5px}
+.vs .mid{color:var(--sand);font-weight:600;font-size:.85rem;letter-spacing:.14em}
+.how{color:#57493a;max-width:780px}
+.how p{margin-bottom:14px}
+.how code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:var(--bg-2);padding:2px 7px;border-radius:5px}
+footer{background:var(--dark);color:var(--sand);padding:30px 0;font-size:.86rem;margin-top:40px}
+.foot-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--peach)}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a href="../index.html#projects">← Back to portfolio</a>
+    <a class="gh" href="https://github.com/Nakshatraari/streamrank" target="_blank" rel="noopener">View on GitHub ↗</a>
+  </div>
+</div>
+
+<header class="page">
+  <div class="wrap">
+    <p class="eyebrow">Project Demo · ML Systems</p>
+    <h1>StreamRank</h1>
+    <p class="lede">A real-time two-stage recommendation platform: two-tower retrieval narrows a huge catalog to candidates, then a ranking stage orders them. This mini demo runs the item-item similarity idea in your browser — like a few movies and see what it recommends, and why.</p>
+    <span class="note">Interactive demo — runs entirely in your browser</span>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:6px">1. Pick movies you like</h2>
+    <p style="color:#57493a;margin-bottom:22px" id="pickStatus">Tap 3–5 movies. Recommendations update instantly as you pick.</p>
+    <div class="movie-grid" id="movieGrid"></div>
+    <div class="btn-row">
+      <button class="btn btn-solid" id="sampleBtn" type="button">Try sample picks</button>
+      <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap layout">
+    <div class="card">
+      <h2>2. Your recommendations</h2>
+      <p class="sub">Ranked by item-item cosine similarity over genre/tag vectors, summed across everything you liked.</p>
+      <div class="rec-list" id="recList">
+        <div class="empty">Like at least one movie above and recommendations will appear here.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>How the real system measures up</h2>
+      <p class="sub">This demo is a toy version of the baseline. The full StreamRank pipeline beats it:</p>
+      <div class="vs">
+        <div class="side win"><div class="n">0.154</div><div class="l">Two-tower retrieval<br>Recall@100</div></div>
+        <div class="mid">VS</div>
+        <div class="side"><div class="n">0.114</div><div class="l">Item-item baseline<br>Recall@100</div></div>
+      </div>
+      <p style="color:#e2d5ba;font-size:.94rem;margin-top:16px">The learned two-tower model retrieves about <b style="color:#fff8ea">35% more</b> of the items users actually go on to watch than the item-item approach this demo uses — because it learns embeddings from behavior instead of relying on hand-tagged genres.</p>
+      <div class="metrics">
+        <div class="metric"><div class="n">67.6ms</div><div class="l">Serving p99 latency</div><p>Full retrieval + ranking answered fast enough for a real-time feed.</p></div>
+        <div class="metric"><div class="n">14</div><div class="l">Tests</div><p>Covering retrieval, ranking, and evaluation logic in the project repo.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:16px">How this demo works</h2>
+    <div class="how">
+      <p>Each of the 24 movies is a vector over its genres and tags (sci-fi, heist, space, coming-of-age…). When you like movies, the demo computes the <code>cosine similarity</code> between every unrated movie and each movie you liked, sums those similarities into a score, and ranks the catalog. The "because you liked" line shows which of your picks pulled each recommendation up — the same explainability idea production recommenders use.</p>
+      <p>Item-item similarity is a strong, honest baseline, which is exactly why StreamRank benchmarks against it. The real system replaces hand-built tag vectors with a two-tower neural network — one tower embeds the user, the other embeds items — retrieves the top candidates by nearest-neighbor search, and re-ranks them, all within a 67.6&nbsp;ms p99 serving budget.</p>
+      <p><a href="https://github.com/Nakshatraari/streamrank" target="_blank" rel="noopener" style="color:var(--terra);font-weight:600">Read the source on GitHub ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2026 Nakshatra Aripineni · StreamRank demo</span>
+    <span><a href="../index.html#projects">← Back to portfolio</a></span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const MOVIES = [
+  { title: "Interstellar", year: 2014, tags: ["sci-fi","space","drama","time","emotional"] },
+  { title: "The Martian", year: 2015, tags: ["sci-fi","space","survival","humor"] },
+  { title: "Arrival", year: 2016, tags: ["sci-fi","aliens","drama","language","emotional"] },
+  { title: "Blade Runner 2049", year: 2017, tags: ["sci-fi","dystopia","neo-noir","slow-burn"] },
+  { title: "Inception", year: 2010, tags: ["sci-fi","heist","dreams","thriller"] },
+  { title: "The Dark Knight", year: 2008, tags: ["action","crime","superhero","thriller"] },
+  { title: "Mad Max: Fury Road", year: 2015, tags: ["action","dystopia","chase","survival"] },
+  { title: "John Wick", year: 2014, tags: ["action","crime","revenge","stylish"] },
+  { title: "Heat", year: 1995, tags: ["crime","heist","drama","cat-and-mouse"] },
+  { title: "Ocean's Eleven", year: 2001, tags: ["crime","heist","humor","stylish"] },
+  { title: "Knives Out", year: 2019, tags: ["mystery","humor","ensemble","whodunit"] },
+  { title: "Se7en", year: 1995, tags: ["crime","mystery","thriller","dark","neo-noir"] },
+  { title: "Parasite", year: 2019, tags: ["thriller","drama","dark-humor","class"] },
+  { title: "Whiplash", year: 2014, tags: ["drama","music","obsession","intense"] },
+  { title: "La La Land", year: 2016, tags: ["romance","music","drama","dreams"] },
+  { title: "Amélie", year: 2001, tags: ["romance","humor","whimsical","feel-good"] },
+  { title: "Spirited Away", year: 2001, tags: ["animation","fantasy","coming-of-age","whimsical"] },
+  { title: "Spider-Verse", year: 2018, tags: ["animation","superhero","action","coming-of-age","stylish"] },
+  { title: "Toy Story", year: 1995, tags: ["animation","family","humor","feel-good"] },
+  { title: "Coco", year: 2017, tags: ["animation","family","music","emotional","fantasy"] },
+  { title: "The Lord of the Rings", year: 2001, tags: ["fantasy","adventure","epic","quest"] },
+  { title: "Dune", year: 2021, tags: ["sci-fi","epic","adventure","politics"] },
+  { title: "Everything Everywhere", year: 2022, tags: ["sci-fi","action","humor","emotional","multiverse"] },
+  { title: "Get Out", year: 2017, tags: ["horror","thriller","dark-humor","social"] }
+];
+
+// Build feature vocabulary and binary tag vectors.
+const VOCAB = Array.from(new Set(MOVIES.flatMap(m => m.tags)));
+MOVIES.forEach(m => {
+  m.vec = VOCAB.map(t => (m.tags.includes(t) ? 1 : 0));
+  m.norm = Math.sqrt(m.vec.reduce((s, x) => s + x * x, 0));
+});
+function cosine(a, b) {
+  let dot = 0;
+  for (let i = 0; i < a.vec.length; i++) dot += a.vec[i] * b.vec[i];
+  return dot / (a.norm * b.norm);
+}
+
+const liked = new Set();
+const grid = document.getElementById("movieGrid");
+const recList = document.getElementById("recList");
+const pickStatus = document.getElementById("pickStatus");
+
+function esc(s) {
+  return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderGrid() {
+  grid.innerHTML = MOVIES.map((m, i) =>
+    '<button type="button" class="movie' + (liked.has(i) ? " liked" : "") + '" data-i="' + i +
+    '" aria-pressed="' + liked.has(i) + '">' +
+      '<div class="title">' + esc(m.title) + '</div>' +
+      '<div class="year">' + m.year + '</div>' +
+      '<div class="genres">' + m.tags.slice(0, 4).map(t => '<span class="chip">' + esc(t) + '</span>').join("") + '</div>' +
+      '<div class="like-state">' + (liked.has(i) ? "♥ Liked" : "♡ Like") + '</div>' +
+    '</button>'
+  ).join("");
+}
+
+function recommend() {
+  const n = liked.size;
+  pickStatus.textContent = n === 0
+    ? "Tap 3–5 movies. Recommendations update instantly as you pick."
+    : n + (n === 1 ? " movie" : " movies") + " liked" + (n < 3 ? " — add a couple more for sharper picks." : ". Nice taste profile.");
+  if (n === 0) {
+    recList.innerHTML = '<div class="empty">Like at least one movie above and recommendations will appear here.</div>';
+    return;
+  }
+  const likedMovies = Array.from(liked).map(i => MOVIES[i]);
+  const scored = MOVIES
+    .map((m, i) => ({ m, i }))
+    .filter(x => !liked.has(x.i))
+    .map(({ m, i }) => {
+      let score = 0, best = null, bestSim = -1;
+      for (const lm of likedMovies) {
+        const sim = cosine(m, lm);
+        score += sim;
+        if (sim > bestSim) { bestSim = sim; best = lm; }
+      }
+      const shared = m.tags.filter(t => best.tags.includes(t));
+      return { m, i, score, best, shared };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 8);
+
+  const max = scored[0].score || 1;
+  recList.innerHTML = scored.map((r, rank) =>
+    '<div class="rec">' +
+      '<div class="rec-head"><div><span class="rank">#' + (rank + 1) + '</span>' +
+      '<span class="title">' + esc(r.m.title) + '</span> <span style="color:var(--sand)">(' + r.m.year + ')</span></div>' +
+      '<span class="score">' + r.score.toFixed(2) + '</span></div>' +
+      '<div class="why">Because you liked <b style="color:#e6d9c0">' + esc(r.best.title) + '</b>' +
+      (r.shared.length ? " — shared: " + r.shared.map(esc).join(", ") : "") + '</div>' +
+      '<div class="bar"><div class="bar-fill" style="width:' + Math.round((r.score / max) * 100) + '%"></div></div>' +
+    '</div>'
+  ).join("");
+}
+
+grid.addEventListener("click", e => {
+  const btn = e.target.closest(".movie");
+  if (!btn) return;
+  const i = Number(btn.dataset.i);
+  if (liked.has(i)) liked.delete(i); else liked.add(i);
+  renderGrid();
+  recommend();
+});
+document.getElementById("sampleBtn").addEventListener("click", () => {
+  liked.clear();
+  ["Interstellar", "Arrival", "Dune"].forEach(t => {
+    const i = MOVIES.findIndex(m => m.title === t);
+    if (i >= 0) liked.add(i);
+  });
+  renderGrid();
+  recommend();
+  document.getElementById("recList").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+document.getElementById("resetBtn").addEventListener("click", () => {
+  liked.clear();
+  renderGrid();
+  recommend();
+});
+
+renderGrid();
+recommend();
+</script>
+</body>
+</html>

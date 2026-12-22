@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Ticket Triage — Interactive Demo | Nakshatra Aripineni</title>
+<meta name="description" content="Interactive demo of Field Ticket Triage: submit a support ticket and watch it get routed to a queue with priority, confidence score, explanation, duplicate detection, and an audit log.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecdd; --bg-2:#ece0cb; --paper:#fbf7ec;
+  --dark:#241812; --dark-3:#3a2a20;
+  --terra:#b96f45; --peach:#e0a983; --sand:#b8a58c;
+  --ink:#2b1d14; --muted:#7a6a58;
+  --line:rgba(43,29,20,.14); --line-light:rgba(244,236,221,.16);
+  --p1:#c05a3c; --p2:#c98a3d; --p3:#9db87c; --p4:#b8a58c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--terra);color:var(--paper)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+.topbar{background:var(--paper);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+.topbar a.back{text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:.04em}
+.topbar a.back:hover{color:var(--terra)}
+.topbar .gh{font-size:.85rem;font-weight:600;color:var(--terra);text-decoration:none}
+.topbar .gh:hover{text-decoration:underline}
+
+header.page{padding:52px 0 8px}
+.eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);font-weight:600}
+h1{font-size:clamp(2.2rem,5vw,3.2rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:12px 0 10px}
+.lede{max-width:720px;color:#57493a;font-size:1.02rem}
+.note{display:inline-block;margin-top:18px;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:.82rem;color:#57493a}
+.note b{color:var(--terra);font-weight:600}
+
+main{padding:36px 0 80px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--dark);color:var(--bg);border-radius:10px;padding:32px;box-shadow:0 20px 44px rgba(43,29,20,.16)}
+@media(max-width:560px){.card{padding:24px 20px}}
+.card h2{font-size:1.25rem;font-weight:600;margin-bottom:6px}
+.card .hint{font-size:.88rem;color:var(--sand);margin-bottom:20px}
+.step{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--peach);font-weight:600;margin-bottom:8px}
+
+label.field{display:block;margin-bottom:18px}
+label.field span{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);font-weight:600;margin-bottom:8px}
+input[type=text],textarea,select{width:100%;background:var(--dark-3);border:1px solid rgba(244,236,221,.22);border-radius:8px;color:var(--bg);font:inherit;font-size:.96rem;padding:12px 14px;outline:none;transition:.2s}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--peach)}
+textarea{min-height:96px;resize:vertical}
+select{appearance:none;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+input[type=range]{width:100%;accent-color:var(--terra);cursor:pointer}
+.range-val{font-size:.9rem;color:var(--peach);font-weight:600}
+.btn{display:inline-block;background:var(--terra);color:var(--paper);border:none;border-radius:999px;padding:13px 28px;font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--peach);color:var(--dark)}
+.btn.ghost{background:transparent;border:1px solid rgba(244,236,221,.35);color:var(--bg)}
+.btn.ghost:hover{border-color:var(--peach);color:var(--peach);background:transparent}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.preset{background:var(--dark-3);border:1px solid rgba(244,236,221,.18);color:#e6d9c0;border-radius:999px;padding:7px 14px;font:inherit;font-size:.82rem;cursor:pointer;transition:.2s}
+.preset:hover{border-color:var(--peach);color:var(--peach)}
+.error{color:#e8a58c;font-size:.88rem;margin-top:12px;min-height:1.2em}
+
+/* Routing result */
+.result-empty{color:#d9cbb2;font-size:.96rem}
+.result-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.p-badge{font-size:.78rem;font-weight:700;letter-spacing:.1em;padding:6px 14px;border-radius:999px;color:var(--dark)}
+.p1{background:var(--p1);color:var(--paper)} .p2{background:var(--p2);color:var(--dark)}
+.p3{background:var(--p3);color:var(--dark)} .p4{background:var(--p4);color:var(--dark)}
+.queue-name{font-size:1.45rem;font-weight:600}
+.conf-row{display:flex;align-items:center;gap:16px;margin:18px 0 4px}
+.conf-bar{flex:1;height:9px;background:rgba(244,236,221,.14);border-radius:999px;overflow:hidden}
+.conf-bar > div{height:100%;background:var(--peach);border-radius:999px;transition:width .6s ease}
+.conf-num{font-weight:700;font-size:1.1rem;white-space:nowrap}
+.conf-label{font-size:.74rem;color:var(--sand);letter-spacing:.08em;text-transform:uppercase}
+.why{margin-top:20px}
+.why h3{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sand);font-weight:600;margin-bottom:10px}
+.why ul{list-style:none}
+.why li{padding:9px 0;border-top:1px solid var(--line-light);font-size:.94rem;color:#e2d5ba}
+.why li b{color:#fff8ea;font-weight:500}
+.dup-alert{margin-top:20px;border:1px solid var(--p2);border-radius:8px;padding:16px 18px;font-size:.93rem;color:#f0ddba;background:rgba(201,138,61,.12)}
+.dup-alert b{color:var(--peach)}
+.ok-alert{margin-top:20px;border:1px solid rgba(157,184,124,.6);border-radius:8px;padding:14px 18px;font-size:.93rem;color:#dde8cc;background:rgba(125,155,94,.12)}
+
+/* Dashboard */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--dark-3);border-radius:8px;padding:18px;text-align:center}
+.stat .n{font-size:1.9rem;font-weight:700;line-height:1;color:var(--peach)}
+.stat .l{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);margin-top:7px}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+th{text-align:left;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line-light)}
+td{padding:12px;border-bottom:1px solid var(--line-light);color:#e2d5ba;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr.new-row td{background:rgba(224,169,131,.1)}
+td .tid{color:var(--peach);font-weight:600;white-space:nowrap}
+td .ttitle{color:#fff8ea;font-weight:500}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:999px;color:var(--dark);white-space:nowrap}
+.status{font-size:.8rem;color:var(--sand);white-space:nowrap}
+.status.dup{color:var(--p2);font-weight:600}
+
+/* Audit log */
+.audit{list-style:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.83rem}
+.audit li{padding:9px 0;border-top:1px solid var(--line-light);color:#d9cbb2;word-break:break-word}
+.audit li:first-child{border-top:none}
+.audit .t{color:var(--sand)}
+.audit .ev{color:var(--peach);font-weight:600}
+
+footer{background:var(--dark);color:var(--sand);padding:30px 0;font-size:.86rem}
+.foot-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer a{color:var(--peach);text-decoration:none}
+footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="back" href="../index.html#projects">← Back to portfolio</a>
+    <a class="gh" href="https://github.com/Nakshatraari/field-ticket-triage" target="_blank" rel="noopener">View source on GitHub ↗</a>
+  </div>
+</div>
+
+<header class="page">
+  <div class="wrap">
+    <p class="eyebrow">Project Demo · Backend Systems</p>
+    <h1>Field Ticket Triage</h1>
+    <p class="lede">A support-ticket triage API that routes field-service tickets by priority, queue ownership, and SLA breach risk — with confidence-scored, explainable routing, duplicate detection, and a full audit trail. Submit a ticket below and watch it get triaged.</p>
+    <span class="note"><b>Interactive demo</b> — runs entirely in your browser. The full app is FastAPI + SQLite, validated by 43 tests.</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="grid">
+
+      <!-- Submit form -->
+      <section class="card" aria-label="Submit a ticket">
+        <p class="step">Submit a ticket</p>
+        <h2>New support ticket</h2>
+        <p class="hint">Try a preset, or write your own. Keywords, customer tier, and SLA pressure all affect routing.</p>
+        <div class="presets" id="presets"></div>
+        <form id="ticketForm" novalidate>
+          <label class="field"><span>Title</span>
+            <input type="text" id="fTitle" placeholder="e.g. Gateway offline at warehouse site" autocomplete="off">
+          </label>
+          <label class="field"><span>Description</span>
+            <textarea id="fDesc" placeholder="What's happening? Mention impact, error messages, how many users are affected…"></textarea>
+          </label>
+          <div class="two">
+            <label class="field"><span>Customer tier</span>
+              <select id="fTier">
+                <option value="enterprise">Enterprise</option>
+                <option value="business" selected>Business</option>
+                <option value="standard">Standard</option>
+              </select>
+            </label>
+            <label class="field"><span>Hours until SLA breach: <span class="range-val" id="slaVal">24h</span></span>
+              <input type="range" id="fSla" min="1" max="72" value="24">
+            </label>
+          </div>
+          <div class="actions">
+            <button class="btn" type="submit">Triage ticket →</button>
+            <button class="btn ghost" type="button" id="resetBtn">Reset demo</button>
+          </div>
+          <p class="error" id="formError"></p>
+        </form>
+      </section>
+
+      <!-- Routing result -->
+      <section class="card" aria-label="Routing decision">
+        <p class="step">Routing decision</p>
+        <h2>Where it goes, and why</h2>
+        <p class="hint">Every decision is explainable — the same signals the real API logs with each assignment.</p>
+        <div id="result"><p class="result-empty">No ticket triaged yet. Submit one on the left and the routing decision will appear here with its priority, confidence, and reasoning.</p></div>
+      </section>
+    </div>
+
+    <!-- Dashboard -->
+    <section class="card" style="margin-top:24px" aria-label="Live dashboard">
+      <p class="step">Live dashboard</p>
+      <h2>Ticket queue</h2>
+      <p class="hint">Seeded with existing tickets so duplicate detection has something to match against. Your submissions appear at the top.</p>
+      <div class="stats">
+        <div class="stat"><div class="n" id="statTotal">0</div><div class="l">Open tickets</div></div>
+        <div class="stat"><div class="n" id="statP1">0</div><div class="l">P1 critical</div></div>
+        <div class="stat"><div class="n" id="statDup">0</div><div class="l">Duplicates flagged</div></div>
+        <div class="stat"><div class="n" id="statConf">—</div><div class="l">Avg confidence</div></div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Ticket</th><th>Queue</th><th>Priority</th><th>Confidence</th><th>SLA</th><th>Status</th></tr></thead>
+          <tbody id="ticketRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Audit log -->
+    <section class="card" style="margin-top:24px" aria-label="Audit log">
+      <p class="step">Audit log</p>
+      <h2>Every action, recorded</h2>
+      <p class="hint">Append-only trail of triage events — who/what decided, and on what evidence.</p>
+      <ul class="audit" id="auditLog"></ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Field Ticket Triage · Built by Nakshatra Aripineni</span>
+    <span><a href="../index.html#projects">← Back to portfolio</a> · <a href="https://github.com/Nakshatraari/field-ticket-triage" target="_blank" rel="noopener">GitHub ↗</a></span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* ---------- Routing rules ----------
+   Keyword signals map ticket text to a queue. Each matched signal
+   adds weight; the winning queue's share of total signal weight
+   becomes the confidence score. */
+var QUEUES = [
+  { name:"Network Operations", signals:[
+    ["offline",3],["outage",3],["gateway",3],["network",2],["connectivity",2],
+    ["vpn",2],["router",2],["dns",2],["latency",1],["packet",2],["site down",3]]},
+  { name:"Hardware & Field Service", signals:[
+    ["sensor",2],["device",2],["hardware",3],["battery",2],["install",2],
+    ["replace",2],["broken",2],["technician",2],["firmware",2],["calibrat",2]]},
+  { name:"Billing & Accounts", signals:[
+    ["invoice",3],["billing",3],["charged",3],["refund",3],["payment",2],
+    ["subscription",2],["pricing",1],["contract",1]]},
+  { name:"Software Support", signals:[
+    ["error",2],["crash",3],["bug",2],["login",2],["password",2],["app",1],
+    ["dashboard",1],["sync",2],["update failed",3],["500",2]]},
+  { name:"Security & Compliance", signals:[
+    ["breach",3],["unauthorized",3],["security",2],["audit",2],["compliance",2],
+    ["suspicious",2],["access denied",2],["phishing",3]]}
+];
+var DEFAULT_QUEUE = "General Support";
+
+/* Urgency signals raise priority independent of queue. */
+var URGENCY = [
+  ["urgent",2],["critical",2],["emergency",3],["down",1],["all users",2],
+  ["everyone",1],["production",2],["cannot work",2],["blocked",1],["asap",2]
+];
+var TIER_BOOST = { enterprise:2, business:1, standard:0 };
+var TIER_LABEL = { enterprise:"Enterprise", business:"Business", standard:"Standard" };
+
+function tokenize(text){
+  return text.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(Boolean);
+}
+function matchedSignals(text, signals){
+  var lower = " " + text.toLowerCase() + " ", hits = [];
+  signals.forEach(function(pair){
+    if (lower.indexOf(pair[0]) !== -1) hits.push({term:pair[0], weight:pair[1]});
+  });
+  return hits;
+}
+
+/* ---------- Triage engine ---------- */
+function triage(title, desc, tier, slaHours){
+  var text = title + ". " + desc;
+  var scored = QUEUES.map(function(q){
+    var hits = matchedSignals(text, q.signals);
+    var score = hits.reduce(function(a,h){ return a + h.weight; }, 0);
+    return { queue:q.name, hits:hits, score:score };
+  }).sort(function(a,b){ return b.score - a.score; });
+
+  var totalSignal = scored.reduce(function(a,s){ return a + s.score; }, 0);
+  var winner = scored[0];
+  var queue, confidence, reasons = [];
+
+  if (winner.score === 0){
+    queue = DEFAULT_QUEUE;
+    confidence = 0.42;
+    reasons.push("No queue keywords matched, so this falls back to <b>General Support</b> for manual classification.");
+  } else {
+    queue = winner.queue;
+    // Confidence = winner's share of signal, tempered by absolute strength.
+    var share = winner.score / totalSignal;
+    var strength = Math.min(1, winner.score / 8);
+    confidence = Math.min(0.98, Math.round((0.45 + 0.55 * share * (0.5 + 0.5 * strength)) * 100) / 100);
+    reasons.push("Matched <b>" + winner.hits.length + " signal" + (winner.hits.length===1?"":"s") +
+      "</b> for " + queue + ": " +
+      winner.hits.map(function(h){ return "“" + h.term + "”"; }).join(", ") + ".");
+    if (scored[1] && scored[1].score > 0){
+      reasons.push("Runner-up was <b>" + scored[1].queue + "</b> (score " + scored[1].score +
+        " vs " + winner.score + ") — margin factored into confidence.");
+    } else {
+      reasons.push("No competing queue matched, which raises confidence.");
+    }
+  }
+
+  /* Priority: urgency language + tier + SLA pressure -> P1..P4 */
+  var urgencyHits = matchedSignals(text, URGENCY);
+  var urgencyScore = urgencyHits.reduce(function(a,h){ return a + h.weight; }, 0);
+  var slaScore = slaHours <= 4 ? 3 : slaHours <= 12 ? 2 : slaHours <= 24 ? 1 : 0;
+  var priorityScore = urgencyScore + TIER_BOOST[tier] + slaScore;
+  var priority = priorityScore >= 7 ? "P1" : priorityScore >= 5 ? "P2" : priorityScore >= 3 ? "P3" : "P4";
+
+  if (urgencyHits.length){
+    reasons.push("Urgency language detected (" +
+      urgencyHits.map(function(h){ return "“" + h.term + "”"; }).join(", ") +
+      ") → <b>+" + urgencyScore + "</b> priority points.");
+  }
+  reasons.push("<b>" + TIER_LABEL[tier] + "</b> tier → <b>+" + TIER_BOOST[tier] + "</b> priority points.");
+  reasons.push("SLA breach in <b>" + slaHours + "h</b> → <b>+" + slaScore + "</b> priority points. Total " +
+    priorityScore + " → <b>" + priority + "</b>.");
+
+  return { queue:queue, priority:priority, confidence:confidence, reasons:reasons };
+}
+
+/* ---------- Duplicate detection ----------
+   Jaccard similarity over title+description tokens vs open tickets. */
+function jaccard(a, b){
+  var setA = {}, setB = {}, inter = 0, union = 0;
+  a.forEach(function(t){ setA[t] = true; });
+  b.forEach(function(t){ setB[t] = true; });
+  Object.keys(setA).forEach(function(t){ union++; if (setB[t]) inter++; });
+  Object.keys(setB).forEach(function(t){ if (!setA[t]) union++; });
+  return union ? inter / union : 0;
+}
+var STOP = {the:1,a:1,an:1,is:1,are:1,at:1,on:1,in:1,to:1,of:1,for:1,and:1,our:1,we:1,it:1,this:1,that:1,not:1,can:1};
+function contentTokens(text){
+  return tokenize(text).filter(function(t){ return !STOP[t] && t.length > 2; });
+}
+function findDuplicate(title, desc, tickets){
+  var mine = contentTokens(title + " " + desc), best = null;
+  tickets.forEach(function(t){
+    if (t.status === "Duplicate") return;
+    var sim = jaccard(mine, contentTokens(t.title + " " + t.desc));
+    if (!best || sim > best.similarity) best = { ticket:t, similarity:sim };
+  });
+  return (best && best.similarity >= 0.35) ? best : null;
+}
+
+/* ---------- State ---------- */
+var seedTickets = [
+  {title:"Gateway offline at Austin warehouse", desc:"Main gateway offline since 6am, whole site has no connectivity. Network team please check.", tier:"enterprise", sla:6},
+  {title:"Sensor battery draining too fast", desc:"Temperature sensor in cold storage needs battery replacement every two weeks. Request technician visit.", tier:"business", sla:48},
+  {title:"Invoice charged twice for March", desc:"Billing shows duplicate payment on our subscription invoice. Please refund the second charge.", tier:"business", sla:36},
+  {title:"Dashboard login error 500", desc:"Users get a 500 error on login after the update. App crashes for everyone on the team.", tier:"enterprise", sla:10},
+  {title:"Suspicious unauthorized access attempts", desc:"Security audit flagged unauthorized login attempts from unknown locations. Possible breach, need compliance review.", tier:"enterprise", sla:4},
+  {title:"VPN latency for remote crew", desc:"High latency and packet loss on VPN for field crew, connectivity drops during uploads.", tier:"standard", sla:30}
+];
+var tickets = [], audit = [], nextId = 1042;
+
+function nowStamp(){
+  var d = new Date();
+  function p(n){ return (n < 10 ? "0" : "") + n; }
+  return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+}
+function logAudit(event, detail){
+  audit.unshift({ time:nowStamp(), event:event, detail:detail });
+  renderAudit();
+}
+function addTicket(title, desc, tier, sla, isSeed){
+  var decision = triage(title, desc, tier, sla);
+  var dup = isSeed ? null : findDuplicate(title, desc, tickets);
+  var ticket = {
+    id:"TKT-" + (nextId++), title:title, desc:desc, tier:tier, sla:sla,
+    queue:decision.queue, priority:decision.priority,
+    confidence:decision.confidence, reasons:decision.reasons,
+    status: dup ? "Duplicate" : "Open",
+    duplicateOf: dup ? dup.ticket.id : null,
+    similarity: dup ? dup.similarity : null,
+    isNew: !isSeed
+  };
+  tickets.unshift(ticket);
+  logAudit("TRIAGED", ticket.id + " → " + ticket.queue + " · " + ticket.priority +
+    " · confidence " + Math.round(ticket.confidence * 100) + "%" +
+    (dup ? " · flagged duplicate of " + dup.ticket.id +
+      " (" + Math.round(dup.similarity * 100) + "% similar)" : ""));
+  return ticket;
+}
+
+/* ---------- Rendering ---------- */
+function esc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function renderDashboard(){
+  var rows = document.getElementById("ticketRows");
+  rows.innerHTML = tickets.map(function(t){
+    return "<tr" + (t.isNew ? " class='new-row'" : "") + ">" +
+      "<td><span class='tid'>" + t.id + "</span></td>" +
+      "<td><span class='ttitle'>" + esc(t.title) + "</span><br><span class='status'>" + TIER_LABEL[t.tier] + " tier</span></td>" +
+      "<td>" + esc(t.queue) + "</td>" +
+      "<td><span class='pill " + t.priority.toLowerCase() + "'>" + t.priority + "</span></td>" +
+      "<td>" + Math.round(t.confidence * 100) + "%</td>" +
+      "<td>" + t.sla + "h</td>" +
+      "<td><span class='status" + (t.status === "Duplicate" ? " dup" : "") + "'>" +
+        (t.status === "Duplicate" ? "Duplicate of " + t.duplicateOf : "Open") + "</span></td></tr>";
+  }).join("");
+
+  var open = tickets.filter(function(t){ return t.status === "Open"; });
+  document.getElementById("statTotal").textContent = open.length;
+  document.getElementById("statP1").textContent =
+    open.filter(function(t){ return t.priority === "P1"; }).length;
+  document.getElementById("statDup").textContent =
+    tickets.filter(function(t){ return t.status === "Duplicate"; }).length;
+  document.getElementById("statConf").textContent = tickets.length
+    ? Math.round(tickets.reduce(function(a,t){ return a + t.confidence; }, 0) / tickets.length * 100) + "%"
+    : "—";
+}
+function renderAudit(){
+  document.getElementById("auditLog").innerHTML = audit.map(function(a){
+    return "<li><span class='t'>[" + a.time + "]</span> <span class='ev'>" + a.event + "</span> " + esc(a.detail) + "</li>";
+  }).join("");
+}
+function renderResult(t){
+  var pct = Math.round(t.confidence * 100);
+  var dupHtml = t.duplicateOf
+    ? "<div class='dup-alert'>⚠ <b>Possible duplicate of " + t.duplicateOf + "</b> (" +
+      Math.round(t.similarity * 100) + "% text similarity). Ticket flagged and linked instead of opening a second investigation.</div>"
+    : "<div class='ok-alert'>✓ No duplicates found among open tickets — this is a new issue.</div>";
+  document.getElementById("result").innerHTML =
+    "<div class='result-head'><span class='p-badge " + t.priority.toLowerCase() + "'>" + t.priority + "</span>" +
+    "<span class='queue-name'>" + esc(t.queue) + "</span></div>" +
+    "<p style='color:var(--sand);font-size:.9rem'>" + t.id + " · " + esc(t.title) + "</p>" +
+    "<div class='conf-row'><div class='conf-bar'><div style='width:" + pct + "%'></div></div>" +
+    "<span class='conf-num'>" + pct + "%</span></div>" +
+    "<p class='conf-label'>Routing confidence</p>" +
+    "<div class='why'><h3>Why this decision</h3><ul>" +
+    t.reasons.map(function(r){ return "<li>" + r + "</li>"; }).join("") +
+    "</ul></div>" + dupHtml;
+}
+
+/* ---------- Presets & form ---------- */
+var PRESETS = [
+  {label:"🚨 Site outage", title:"Warehouse site down — gateway offline",
+   desc:"Urgent: gateway offline and the whole site is down. All users cannot work, production is blocked.", tier:"enterprise", sla:3},
+  {label:"🧾 Billing issue", title:"Wrong invoice amount this month",
+   desc:"Our invoice shows a higher charge than the contract pricing. Please review the billing and refund the difference.", tier:"business", sla:40},
+  {label:"🔁 Likely duplicate", title:"Austin warehouse gateway is offline",
+   desc:"Gateway offline at the warehouse, no connectivity for the whole site since this morning.", tier:"enterprise", sla:8},
+  {label:"❓ Vague ticket", title:"Something is not working right",
+   desc:"It worked yesterday and now it does not. Please take a look when you can.", tier:"standard", sla:60}
+];
+var presetsEl = document.getElementById("presets");
+PRESETS.forEach(function(p){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "preset"; b.textContent = p.label;
+  b.addEventListener("click", function(){
+    document.getElementById("fTitle").value = p.title;
+    document.getElementById("fDesc").value = p.desc;
+    document.getElementById("fTier").value = p.tier;
+    var sla = document.getElementById("fSla");
+    sla.value = p.sla;
+    document.getElementById("slaVal").textContent = p.sla + "h";
+    document.getElementById("formError").textContent = "";
+  });
+  presetsEl.appendChild(b);
+});
+
+document.getElementById("fSla").addEventListener("input", function(e){
+  document.getElementById("slaVal").textContent = e.target.value + "h";
+});
+
+document.getElementById("ticketForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var title = document.getElementById("fTitle").value.trim();
+  var desc = document.getElementById("fDesc").value.trim();
+  var tier = document.getElementById("fTier").value;
+  var sla = parseInt(document.getElementById("fSla").value, 10);
+  var err = document.getElementById("formError");
+  if (!title){ err.textContent = "Please give the ticket a title."; return; }
+  if (desc.length < 10){ err.textContent = "Add a short description (at least 10 characters) so routing has signal to work with."; return; }
+  err.textContent = "";
+  tickets.forEach(function(t){ t.isNew = false; });
+  var ticket = addTicket(title, desc, tier, sla, false);
+  renderResult(ticket);
+  renderDashboard();
+});
+
+function seed(){
+  tickets = []; audit = []; nextId = 1042;
+  // Seed oldest-first so IDs ascend down the table.
+  seedTickets.slice().reverse().forEach(function(s){
+    addTicket(s.title, s.desc, s.tier, s.sla, true);
+  });
+  tickets.forEach(function(t){ t.isNew = false; });
+  renderDashboard();
+}
+document.getElementById("resetBtn").addEventListener("click", function(){
+  seed();
+  document.getElementById("result").innerHTML =
+    "<p class='result-empty'>Demo reset. Submit a ticket on the left and the routing decision will appear here.</p>";
+  logAudit("RESET", "Demo state restored to " + seedTickets.length + " seeded tickets.");
+});
+
+seed();
+logAudit("SYSTEM", "Triage engine ready · " + QUEUES.length + " queues · duplicate threshold 35% similarity.");
+</script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnLoop AI — Interactive Demo | Nakshatra Aripineni</title>
+<meta name="description" content="Interactive demo of LearnLoop AI: pick a target role, check the skills you have, and get a readiness score plus a week-by-week, prerequisite-aware study roadmap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecdd; --bg-2:#ece0cb; --paper:#fbf7ec;
+  --dark:#241812; --dark-3:#3a2a20;
+  --terra:#b96f45; --peach:#e0a983; --sand:#b8a58c;
+  --ink:#2b1d14; --muted:#7a6a58;
+  --line:rgba(43,29,20,.14); --line-light:rgba(244,236,221,.16);
+  --good:#7d9b5e; --warn:#c98a3d; --bad:#b3543f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--terra);color:var(--paper)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+.topbar{background:var(--paper);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+.topbar a.back{text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:.04em}
+.topbar a.back:hover{color:var(--terra)}
+.topbar .gh{font-size:.85rem;font-weight:600;color:var(--terra);text-decoration:none}
+.topbar .gh:hover{text-decoration:underline}
+
+header.page{padding:52px 0 8px}
+.eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);font-weight:600}
+h1{font-size:clamp(2.2rem,5vw,3.2rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:12px 0 10px}
+.lede{max-width:720px;color:#57493a;font-size:1.02rem}
+.note{display:inline-block;margin-top:18px;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:.82rem;color:#57493a}
+.note b{color:var(--terra);font-weight:600}
+
+main{padding:36px 0 80px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--dark);color:var(--bg);border-radius:10px;padding:32px;box-shadow:0 20px 44px rgba(43,29,20,.16)}
+@media(max-width:560px){.card{padding:24px 20px}}
+.card h2{font-size:1.25rem;font-weight:600;margin-bottom:6px}
+.card .hint{font-size:.88rem;color:var(--sand);margin-bottom:20px}
+.step{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--peach);font-weight:600;margin-bottom:8px}
+
+.role-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.role-row{grid-template-columns:1fr}}
+.role-btn{background:var(--dark-3);color:#e6d9c0;border:1px solid rgba(244,236,221,.18);border-radius:8px;padding:14px 12px;font:inherit;font-size:.92rem;font-weight:500;cursor:pointer;transition:.2s;text-align:center}
+.role-btn:hover{border-color:var(--peach)}
+.role-btn.active{background:var(--terra);color:var(--paper);border-color:var(--terra)}
+
+.skill-group{margin-top:22px}
+.skill-group h3{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sand);font-weight:600;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--dark-3);border:1px solid rgba(244,236,221,.18);color:#e6d9c0;border-radius:999px;padding:7px 14px;font-size:.87rem;cursor:pointer;transition:.2s;user-select:none}
+.chip input{accent-color:var(--terra);width:15px;height:15px;cursor:pointer}
+.chip:hover{border-color:var(--peach)}
+.chip.on{background:var(--terra);border-color:var(--terra);color:var(--paper)}
+.chip.needed{box-shadow:inset 0 0 0 1px rgba(224,169,131,.55)}
+
+.score-wrap{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.ring{position:relative;width:132px;height:132px;flex:0 0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .track{stroke:rgba(244,236,221,.15)}
+.ring .fill{stroke:var(--peach);transition:stroke-dashoffset .6s ease, stroke .3s}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .pct .n{font-size:2rem;font-weight:700;line-height:1}
+.ring .pct .l{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);margin-top:4px}
+.score-text{flex:1;min-width:200px}
+.score-text .verdict{font-size:1.15rem;font-weight:600}
+.score-text p{color:#d9cbb2;font-size:.94rem;margin-top:6px}
+.bar{height:8px;background:rgba(244,236,221,.14);border-radius:999px;margin-top:20px;overflow:hidden}
+.bar > div{height:100%;background:var(--peach);border-radius:999px;transition:width .6s ease}
+.bar-labels{display:flex;justify-content:space-between;font-size:.74rem;color:var(--sand);margin-top:7px;letter-spacing:.06em}
+
+.missing{list-style:none;margin-top:6px}
+.missing li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--line-light);font-size:.94rem}
+.missing li:first-child{border-top:none}
+.missing .tag{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--peach);font-weight:600;white-space:nowrap;padding-top:3px}
+.empty-msg{color:#d9cbb2;font-size:.95rem}
+
+.roadmap{margin-top:24px}
+.week{display:grid;grid-template-columns:92px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line-light)}
+.week:first-of-type{border-top:none}
+.week .wk{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--peach);font-weight:600;padding-top:3px}
+.week h4{font-size:1rem;font-weight:600}
+.week p{color:#d9cbb2;font-size:.92rem;margin-top:4px}
+.week .pre{font-size:.8rem;color:var(--sand);margin-top:6px}
+.week .pre b{color:var(--peach);font-weight:600}
+
+.btn{display:inline-block;background:var(--terra);color:var(--paper);border:none;border-radius:999px;padding:12px 26px;font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--peach);color:var(--dark)}
+.btn.ghost{background:transparent;border:1px solid rgba(244,236,221,.35);color:var(--bg)}
+.btn.ghost:hover{border-color:var(--peach);color:var(--peach);background:transparent}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+
+footer{background:var(--dark);color:var(--sand);padding:30px 0;font-size:.86rem}
+.foot-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer a{color:var(--peach);text-decoration:none}
+footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="back" href="../index.html#projects">← Back to portfolio</a>
+    <a class="gh" href="https://github.com/Nakshatraari/learnloop-ai" target="_blank" rel="noopener">View source on GitHub ↗</a>
+  </div>
+</div>
+
+<header class="page">
+  <div class="wrap">
+    <p class="eyebrow">Project Demo · Applied AI</p>
+    <h1>LearnLoop AI</h1>
+    <p class="lede">A full-stack skill-gap analyzer: pick a target role, check the skills you already have, and LearnLoop scores your readiness, finds the gaps, and sequences a prerequisite-aware, week-by-week study roadmap to close them.</p>
+    <span class="note"><b>Interactive demo</b> — runs entirely in your browser. The full app is React/TypeScript + FastAPI + SQLite, validated by 51 tests.</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="grid">
+
+      <!-- Left: inputs -->
+      <section class="card" aria-label="Your inputs">
+        <p class="step">Step 1</p>
+        <h2>Pick a target role</h2>
+        <p class="hint">Each role has a weighted skill profile. Core skills count double toward readiness.</p>
+        <div class="role-row" id="roleRow"></div>
+
+        <p class="step" style="margin-top:32px">Step 2</p>
+        <h2>Check the skills you have</h2>
+        <p class="hint">Skills outlined in peach are required for the selected role.</p>
+        <div id="skillGroups"></div>
+
+        <div class="actions">
+          <button class="btn ghost" id="clearBtn" type="button">Clear all</button>
+          <button class="btn ghost" id="sampleBtn" type="button">Load sample profile</button>
+        </div>
+      </section>
+
+      <!-- Right: results -->
+      <div>
+        <section class="card" aria-label="Readiness score">
+          <p class="step">Your readiness</p>
+          <div class="score-wrap">
+            <div class="ring">
+              <svg width="132" height="132" viewBox="0 0 132 132">
+                <circle class="track" cx="66" cy="66" r="58" fill="none" stroke-width="10"></circle>
+                <circle class="fill" id="ringFill" cx="66" cy="66" r="58" fill="none" stroke-width="10" stroke-linecap="round"></circle>
+              </svg>
+              <div class="pct"><span class="n" id="pctNum">0%</span><span class="l">Ready</span></div>
+            </div>
+            <div class="score-text">
+              <p class="verdict" id="verdict">Pick a role and check your skills</p>
+              <p id="verdictSub">Your score updates live as you toggle skills — same weighted scoring the real backend uses.</p>
+            </div>
+          </div>
+          <div class="bar"><div id="barFill" style="width:0%"></div></div>
+          <div class="bar-labels"><span id="haveLabel">0 of 0 required skills</span><span id="weeksLabel"></span></div>
+        </section>
+
+        <section class="card" style="margin-top:24px" aria-label="Skill gaps">
+          <p class="step">Skill gaps</p>
+          <h2>What you're missing</h2>
+          <p class="hint">Ordered so prerequisites come before the skills that depend on them.</p>
+          <ul class="missing" id="missingList"></ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- Roadmap -->
+    <section class="card roadmap" aria-label="Study roadmap">
+      <p class="step">Step 3</p>
+      <h2>Your week-by-week roadmap</h2>
+      <p class="hint">Generated by topologically sorting your missing skills over the prerequisite graph — you never study a skill before its foundations. One focused skill per week.</p>
+      <div id="roadmapList"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>LearnLoop AI · Built by Nakshatra Aripineni</span>
+    <span><a href="../index.html#projects">← Back to portfolio</a> · <a href="https://github.com/Nakshatraari/learnloop-ai" target="_blank" rel="noopener">GitHub ↗</a></span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* ---------- Skill catalog ----------
+   Each skill: id, name, group, prerequisites (ids), and a concrete
+   "what to do this week" study action used in the roadmap. */
+var SKILLS = [
+  {id:"python",     name:"Python",              group:"Languages",       prereqs:[],                 action:"Work through Python fundamentals: functions, classes, comprehensions, virtualenvs. Build one small CLI tool and put it on GitHub."},
+  {id:"javascript", name:"JavaScript",          group:"Languages",       prereqs:[],                 action:"Learn modern JS: arrow functions, destructuring, promises/async-await, fetch. Rebuild a small page without any framework."},
+  {id:"typescript", name:"TypeScript",          group:"Languages",       prereqs:["javascript"],     action:"Add types to an existing JS project: interfaces, generics, strict mode. Fix every error the compiler surfaces instead of using any."},
+  {id:"java",       name:"Java",                group:"Languages",       prereqs:[],                 action:"Cover OOP in Java: classes, interfaces, collections, generics. Solve 10 problems using HashMap/HashSet and streams."},
+  {id:"cpp",        name:"C++",                 group:"Languages",       prereqs:[],                 action:"Learn pointers, references, RAII, and the STL containers. Implement a vector and a hash map from scratch."},
+  {id:"sql",        name:"SQL",                 group:"Languages",       prereqs:[],                 action:"Practice joins, GROUP BY, subqueries, and window functions on a sample dataset until you can answer questions without looking up syntax."},
+  {id:"dsa",        name:"Data Structures & Algorithms", group:"Core CS", prereqs:["python"],         action:"One problem a day: arrays/hashing, two pointers, stacks, binary search, trees, graphs. Always state time/space complexity out loud."},
+  {id:"oop",        name:"OOP & Design Patterns", group:"Core CS",       prereqs:["java"],           action:"Study SOLID plus factory, strategy, and observer patterns. Refactor an old project to use two of them and write down why."},
+  {id:"git",        name:"Git & GitHub",        group:"Core CS",         prereqs:[],                 action:"Branch, merge, rebase, resolve a conflict, open a PR against your own repo. Make your commit messages explain why, not what."},
+  {id:"testing",    name:"Testing (PyTest/JUnit)", group:"Core CS",      prereqs:["python"],         action:"Write unit tests for an existing project: happy path, edge cases, failure cases. Aim for tests that would catch a real regression."},
+  {id:"react",      name:"React",               group:"Frontend",        prereqs:["javascript"],     action:"Build a small app with components, props, state, effects, and forms. Then lift state up and split it into reusable components."},
+  {id:"htmlcss",    name:"HTML/CSS",            group:"Frontend",        prereqs:[],                 action:"Rebuild a landing page from a screenshot using flexbox and grid. Make it responsive at mobile width without a framework."},
+  {id:"fastapi",    name:"FastAPI",             group:"Backend",         prereqs:["python"],         action:"Build a REST API with Pydantic models, path/query validation, and proper status codes. Generate and read the OpenAPI docs it gives you."},
+  {id:"django",     name:"Django / Flask",      group:"Backend",         prereqs:["python"],         action:"Build a CRUD app with models, migrations, and auth. Understand what the ORM generates by reading the SQL it logs."},
+  {id:"nodejs",     name:"Node.js",             group:"Backend",         prereqs:["javascript"],     action:"Write an Express API with middleware, error handling, and environment config. Compare its request lifecycle to a Python framework."},
+  {id:"postgres",   name:"PostgreSQL",          group:"Backend",         prereqs:["sql"],            action:"Design a normalized schema for a real app, add indexes, and use EXPLAIN to see why a slow query is slow before and after indexing."},
+  {id:"rest",       name:"REST API Design",     group:"Backend",         prereqs:[],                 action:"Design resources, verbs, status codes, pagination, and error shapes for an API on paper, then implement it in any framework."},
+  {id:"docker",     name:"Docker",              group:"DevOps",          prereqs:[],                 action:"Containerize one of your projects: Dockerfile, .dockerignore, multi-stage build. Run it from a clean machine state with one command."},
+  {id:"cicd",       name:"CI/CD (GitHub Actions)", group:"DevOps",       prereqs:["git","testing"],  action:"Add a workflow that runs your test suite on every push and pull request. Break a test on purpose and watch the pipeline catch it."},
+  {id:"kubernetes", name:"Kubernetes",          group:"DevOps",          prereqs:["docker"],         action:"Deploy your containerized app to a local cluster: Deployment, Service, ConfigMap. Kill a pod and watch it self-heal."},
+  {id:"pytorch",    name:"PyTorch",             group:"AI / ML",         prereqs:["python"],         action:"Train a small neural net end to end: tensors, autograd, DataLoader, training loop. Plot the loss curve and explain what it tells you."},
+  {id:"sklearn",    name:"scikit-learn",        group:"AI / ML",         prereqs:["python"],         action:"Run a full modeling workflow: train/test split, baseline model, cross-validation, and a confusion matrix you can explain."},
+  {id:"mltheory",   name:"ML Fundamentals",     group:"AI / ML",         prereqs:["python"],         action:"Cover regression, classification, overfitting, regularization, and evaluation metrics. Derive gradient descent by hand once."},
+  {id:"pipelines",  name:"Data Pipelines",      group:"AI / ML",         prereqs:["python","sql"],   action:"Build an ETL job that ingests JSON/CSV, validates and cleans it, and loads it into a database on a schedule with logging."},
+  {id:"evaluation", name:"Model Evaluation",    group:"AI / ML",         prereqs:["sklearn","mltheory"], action:"Compare models honestly: precision/recall trade-offs, ROC curves, and why accuracy alone misleads on imbalanced data."}
+];
+var SKILL_BY_ID = {};
+SKILLS.forEach(function(s){ SKILL_BY_ID[s.id] = s; });
+
+/* ---------- Role profiles ----------
+   core = weight 2, supporting = weight 1 in the readiness score. */
+var ROLES = {
+  swe: {
+    label:"SWE Intern",
+    core:["python","dsa","git","oop","sql"],
+    supporting:["javascript","react","rest","testing","htmlcss","java"]
+  },
+  ml: {
+    label:"ML Engineer",
+    core:["python","mltheory","sklearn","pytorch","sql"],
+    supporting:["pipelines","evaluation","dsa","git","docker","cpp"]
+  },
+  backend: {
+    label:"Backend Engineer",
+    core:["python","fastapi","postgres","rest","sql"],
+    supporting:["docker","cicd","testing","git","nodejs","kubernetes","django"]
+  }
+};
+
+var state = { role:"swe", have:{} };
+
+/* ---------- Scoring ---------- */
+function roleWeights(roleKey){
+  var role = ROLES[roleKey], w = {};
+  role.core.forEach(function(id){ w[id] = 2; });
+  role.supporting.forEach(function(id){ w[id] = 1; });
+  return w;
+}
+function computeReadiness(){
+  var w = roleWeights(state.role), total = 0, earned = 0, haveCount = 0, reqCount = 0;
+  Object.keys(w).forEach(function(id){
+    total += w[id]; reqCount++;
+    if (state.have[id]){ earned += w[id]; haveCount++; }
+  });
+  return { pct: total ? Math.round(earned / total * 100) : 0,
+           haveCount: haveCount, reqCount: reqCount };
+}
+
+/* ---------- Prerequisite-aware ordering ----------
+   Collect missing required skills PLUS any missing prerequisites
+   (transitively), then topologically sort so foundations come first. */
+function missingInOrder(){
+  var w = roleWeights(state.role);
+  var needed = {};
+  function addWithPrereqs(id){
+    if (state.have[id] || needed[id]) return;
+    needed[id] = true;
+    SKILL_BY_ID[id].prereqs.forEach(addWithPrereqs);
+  }
+  Object.keys(w).forEach(function(id){ if (!state.have[id]) addWithPrereqs(id); });
+
+  var order = [], visited = {}, temp = {};
+  function visit(id){
+    if (visited[id] || temp[id]) return;
+    temp[id] = true;
+    SKILL_BY_ID[id].prereqs.forEach(function(p){ if (needed[p]) visit(p); });
+    temp[id] = false; visited[id] = true; order.push(id);
+  }
+  // Visit core skills first so they surface earlier within dependency limits.
+  ROLES[state.role].core.concat(ROLES[state.role].supporting).forEach(function(id){
+    if (needed[id]) visit(id);
+  });
+  Object.keys(needed).forEach(visit);
+  return order.map(function(id){
+    return { skill: SKILL_BY_ID[id],
+             kind: w[id] === 2 ? "Core" : (w[id] === 1 ? "Supporting" : "Prerequisite") };
+  });
+}
+
+/* ---------- Rendering ---------- */
+var roleRow = document.getElementById("roleRow");
+Object.keys(ROLES).forEach(function(key){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "role-btn"; b.textContent = ROLES[key].label;
+  b.dataset.role = key;
+  b.addEventListener("click", function(){ state.role = key; render(); });
+  roleRow.appendChild(b);
+});
+
+var groupsEl = document.getElementById("skillGroups");
+var groupNames = [];
+SKILLS.forEach(function(s){ if (groupNames.indexOf(s.group) === -1) groupNames.push(s.group); });
+groupNames.forEach(function(g){
+  var div = document.createElement("div"); div.className = "skill-group";
+  var h = document.createElement("h3"); h.textContent = g; div.appendChild(h);
+  var chips = document.createElement("div"); chips.className = "chips";
+  SKILLS.filter(function(s){ return s.group === g; }).forEach(function(s){
+    var label = document.createElement("label");
+    label.className = "chip"; label.dataset.skill = s.id;
+    var input = document.createElement("input");
+    input.type = "checkbox"; input.dataset.skill = s.id;
+    input.addEventListener("change", function(){
+      state.have[s.id] = input.checked; render();
+    });
+    label.appendChild(input);
+    label.appendChild(document.createTextNode(s.name));
+    chips.appendChild(label);
+  });
+  div.appendChild(chips); groupsEl.appendChild(div);
+});
+
+function verdictFor(pct, missingCount){
+  if (missingCount === 0) return ["You're ready for this role 🎉",
+    "You have every required skill. Spend your weeks on projects and interview practice instead of new topics."];
+  if (pct >= 80) return ["Almost there",
+    "You cover most of the profile. Close the remaining gaps below and start applying while you study."];
+  if (pct >= 55) return ["Solid foundation",
+    "The core is forming. The roadmap below sequences what's left so each week builds on the last."];
+  if (pct >= 30) return ["Building momentum",
+    "You have real starting points. Follow the roadmap in order — prerequisites are already handled for you."];
+  return ["Just getting started",
+    "Everyone starts somewhere. Week 1 of your roadmap is the highest-leverage place to begin."];
+}
+
+var CIRC = 2 * Math.PI * 58;
+var ringFill = document.getElementById("ringFill");
+ringFill.style.strokeDasharray = CIRC;
+ringFill.style.strokeDashoffset = CIRC;
+
+function render(){
+  // Role buttons
+  Array.prototype.forEach.call(roleRow.children, function(b){
+    b.classList.toggle("active", b.dataset.role === state.role);
+  });
+  // Chips: on/off + required outline
+  var w = roleWeights(state.role);
+  document.querySelectorAll(".chip").forEach(function(chip){
+    var id = chip.dataset.skill;
+    chip.classList.toggle("on", !!state.have[id]);
+    chip.classList.toggle("needed", !!w[id]);
+    chip.querySelector("input").checked = !!state.have[id];
+  });
+
+  var r = computeReadiness();
+  var missing = missingInOrder();
+
+  document.getElementById("pctNum").textContent = r.pct + "%";
+  ringFill.style.strokeDashoffset = CIRC * (1 - r.pct / 100);
+  ringFill.style.stroke = r.pct >= 80 ? "#9db87c" : (r.pct >= 50 ? "#e0a983" : "#d08a6a");
+  document.getElementById("barFill").style.width = r.pct + "%";
+  document.getElementById("haveLabel").textContent =
+    r.haveCount + " of " + r.reqCount + " required skills for " + ROLES[state.role].label;
+  document.getElementById("weeksLabel").textContent =
+    missing.length ? ("≈ " + missing.length + " week" + (missing.length === 1 ? "" : "s") + " of focused study") : "Roadmap complete";
+
+  var v = verdictFor(r.pct, missing.length);
+  document.getElementById("verdict").textContent = v[0];
+  document.getElementById("verdictSub").textContent = v[1];
+
+  // Missing list
+  var list = document.getElementById("missingList");
+  list.innerHTML = "";
+  if (!missing.length){
+    var li = document.createElement("li");
+    li.innerHTML = "<span class='empty-msg'>No gaps — every required skill is checked.</span>";
+    list.appendChild(li);
+  } else {
+    missing.forEach(function(m){
+      var li = document.createElement("li");
+      var name = document.createElement("span"); name.textContent = m.skill.name;
+      var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = m.kind;
+      li.appendChild(name); li.appendChild(tag); list.appendChild(li);
+    });
+  }
+
+  // Roadmap
+  var road = document.getElementById("roadmapList");
+  road.innerHTML = "";
+  if (!missing.length){
+    var done = document.createElement("p");
+    done.className = "empty-msg";
+    done.textContent = "Nothing to schedule — you're ready. Revisit this page when you aim at the next role.";
+    road.appendChild(done);
+  } else {
+    missing.forEach(function(m, i){
+      var week = document.createElement("div"); week.className = "week";
+      var preNames = m.skill.prereqs.map(function(p){ return SKILL_BY_ID[p].name; });
+      var preText = preNames.length
+        ? "<p class='pre'>Builds on: <b>" + preNames.join(", ") + "</b>" +
+          (m.skill.prereqs.some(function(p){ return !state.have[p]; })
+            ? " — scheduled earlier in this roadmap." : " — already in your toolkit.") + "</p>"
+        : "<p class='pre'>No prerequisites — a clean starting point.</p>";
+      week.innerHTML =
+        "<div class='wk'>Week " + (i + 1) + "</div>" +
+        "<div><h4>" + m.skill.name + " <span style='color:var(--sand);font-weight:400;font-size:.85rem'>· " + m.kind + "</span></h4>" +
+        "<p>" + m.skill.action + "</p>" + preText + "</div>";
+      road.appendChild(week);
+    });
+  }
+}
+
+document.getElementById("clearBtn").addEventListener("click", function(){
+  state.have = {}; render();
+});
+document.getElementById("sampleBtn").addEventListener("click", function(){
+  state.have = { python:true, javascript:true, htmlcss:true, git:true, sql:true, react:true };
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

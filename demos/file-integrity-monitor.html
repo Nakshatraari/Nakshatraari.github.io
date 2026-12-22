@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>File Integrity Monitor — Interactive Demo | Nakshatra Aripineni</title>
+<meta name="description" content="Interactive demo of File Integrity Monitor: create a SHA-256 baseline of files, tamper with them, and verify to detect changes. Runs entirely in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecdd; --bg-2:#ece0cb; --paper:#fbf7ec;
+  --dark:#241812; --dark-3:#3a2a20;
+  --terra:#b96f45; --peach:#e0a983; --sand:#b8a58c;
+  --ink:#2b1d14; --muted:#7a6a58;
+  --line:rgba(43,29,20,.14); --line-light:rgba(244,236,221,.16);
+  --ok:#8fbf6f; --bad:#e07a5f; --warn:#e9c46a; --info:#8ecae6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--terra);color:var(--paper)}
+a{color:inherit}
+.wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+.topbar{background:var(--paper);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;justify-content:space-between;align-items:center;height:60px;gap:16px}
+.topbar a{text-decoration:none;font-size:.88rem;font-weight:500}
+.topbar a:hover{color:var(--terra)}
+.topbar .gh{color:var(--terra);font-weight:600}
+header.page{padding:56px 0 8px}
+.eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);font-weight:600}
+h1{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:14px 0 12px}
+.lede{max-width:720px;color:#57493a;font-size:1.02rem}
+.note{display:inline-block;margin-top:18px;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:.84rem;color:#57493a}
+section{padding:34px 0}
+.card{background:var(--dark);color:var(--bg);border-radius:10px;padding:32px;box-shadow:0 20px 44px rgba(43,29,20,.16)}
+@media(max-width:640px){.card{padding:24px 20px}}
+.card h2{font-size:1.35rem;font-weight:600;margin-bottom:6px}
+.card .sub{color:var(--sand);font-size:.94rem;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--peach);font-weight:600;margin:16px 0 7px}
+label:first-of-type{margin-top:0}
+input[type=text],textarea{width:100%;background:var(--dark-3);border:1px solid var(--line-light);border-radius:8px;color:var(--bg);font-family:'Inter',sans-serif;font-size:.95rem;padding:11px 13px;outline:none}
+input[type=text]:focus,textarea:focus{border-color:var(--peach)}
+textarea{resize:vertical;min-height:84px;font-family:'JetBrains Mono',monospace;font-size:.86rem;line-height:1.5}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.2s;font-family:'Inter',sans-serif}
+.btn-solid{background:var(--terra);color:var(--paper)}
+.btn-solid:hover{background:var(--peach);color:var(--dark)}
+.btn-ghost{background:transparent;border-color:rgba(244,236,221,.35);color:var(--bg)}
+.btn-ghost:hover{border-color:var(--peach);color:var(--peach)}
+.btn-dark{background:var(--dark);color:var(--bg)}
+.btn-dark:hover{background:var(--terra);color:var(--paper)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.file-list{display:grid;gap:16px}
+.file-item{background:var(--dark-3);border:1px solid var(--line-light);border-radius:10px;padding:18px}
+.file-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:10px}
+.file-name{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.95rem;word-break:break-all}
+.file-hash{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--sand);margin-top:10px;word-break:break-all}
+.remove{background:none;border:1px solid rgba(244,236,221,.3);color:var(--sand);border-radius:999px;padding:5px 13px;font-size:.76rem;cursor:pointer;font-family:'Inter',sans-serif;flex-shrink:0}
+.remove:hover{border-color:var(--bad);color:var(--bad)}
+.empty{color:var(--sand);font-size:.94rem;border:1px dashed rgba(244,236,221,.3);border-radius:10px;padding:26px;text-align:center}
+input[type=file]{margin-top:8px;font-size:.9rem;color:#e6d9c0;max-width:100%}
+.divider{display:flex;align-items:center;gap:14px;color:var(--sand);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;margin:24px 0 4px}
+.divider::before,.divider::after{content:"";flex:1;border-top:1px solid var(--line-light)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px}
+.step .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--dark);color:var(--bg);align-items:center;justify-content:center;font-weight:600;font-size:.9rem;margin-bottom:12px}
+.step h3{font-size:1.02rem;font-weight:600;margin-bottom:5px}
+.step p{font-size:.92rem;color:#57493a}
+.terminal{background:#17100b;border:1px solid var(--line-light);border-radius:10px;padding:22px;font-family:'JetBrains Mono',monospace;font-size:.86rem;line-height:1.75;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#e6d9c0}
+.terminal .prompt{color:var(--peach)}
+.st-ok{color:var(--ok);font-weight:600}
+.st-modified,.st-missing{color:var(--bad);font-weight:600}
+.st-new{color:var(--warn);font-weight:600}
+.summary{margin-top:20px;border-top:1px solid var(--line-light);padding-top:18px;font-size:.95rem;color:#e6d9c0}
+.summary b{color:#fff8ea}
+.exit{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.82rem;border-radius:6px;padding:3px 10px;margin-left:8px;font-weight:600}
+.exit-0{background:rgba(143,191,111,.18);color:var(--ok)}
+.exit-1{background:rgba(224,122,95,.18);color:var(--bad)}
+.how{color:#57493a;max-width:760px}
+.how p{margin-bottom:14px}
+.how code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:var(--bg-2);padding:2px 7px;border-radius:5px}
+footer{background:var(--dark);color:var(--sand);padding:30px 0;font-size:.86rem;margin-top:40px}
+.foot-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--peach)}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a href="../index.html#projects">← Back to portfolio</a>
+    <a class="gh" href="https://github.com/Nakshatraari/file-integrity-monitor" target="_blank" rel="noopener">View on GitHub ↗</a>
+  </div>
+</div>
+
+<header class="page">
+  <div class="wrap">
+    <p class="eyebrow">Project Demo · Security · Open Source</p>
+    <h1>File Integrity Monitor</h1>
+    <p class="lede">A tamper-evident security CLI that detects file changes with chunked SHA-256 hashing and HMAC-signed baselines. Try the core idea right here: snapshot a set of files, tamper with them, then verify.</p>
+    <span class="note">Interactive demo — runs entirely in your browser. Nothing is uploaded.</span>
+    <div class="steps" style="margin-top:30px">
+      <div class="step"><span class="n">1</span><h3>Add files</h3><p>Use the sample files, write your own, or pick real files from your device (read locally, never uploaded).</p></div>
+      <div class="step"><span class="n">2</span><h3>Create baseline</h3><p>The demo computes a real SHA-256 hash of every file with WebCrypto — the same fingerprinting the CLI uses.</p></div>
+      <div class="step"><span class="n">3</span><h3>Tamper &amp; verify</h3><p>Edit a file's content, delete one, or add a new one. Then verify and watch the monitor catch every change.</p></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap grid">
+    <div class="card">
+      <h2>Add a file</h2>
+      <p class="sub">Create a virtual file, or load real ones from your device.</p>
+      <label for="newName">File name</label>
+      <input type="text" id="newName" placeholder="e.g. config.txt">
+      <label for="newContent">Content</label>
+      <textarea id="newContent" placeholder="Type the file's content here..."></textarea>
+      <div class="btn-row">
+        <button class="btn btn-solid" id="addBtn" type="button">Add file</button>
+      </div>
+      <div class="divider">or</div>
+      <label for="fileInput">Pick real files (read locally)</label>
+      <input type="file" id="fileInput" multiple>
+      <p class="sub" style="margin:12px 0 0">Files are read as text in your browser only. Large or binary files will still hash, but editing them here may not be meaningful.</p>
+    </div>
+
+    <div class="card">
+      <h2>Monitored files</h2>
+      <p class="sub" id="fileCount">3 files</p>
+      <div class="file-list" id="fileList"></div>
+      <div class="btn-row">
+        <button class="btn btn-solid" id="baselineBtn" type="button">Create baseline</button>
+        <button class="btn btn-ghost" id="verifyBtn" type="button" disabled>Verify</button>
+        <button class="btn btn-ghost" id="resetBtn" type="button">Reset demo</button>
+      </div>
+      <p class="sub" id="baselineStatus" style="margin:16px 0 0">No baseline yet. Create one, then change something and verify.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="card">
+      <h2>Verification report</h2>
+      <p class="sub">Output styled after the CLI's report, including its exit-code convention.</p>
+      <div class="terminal" id="terminal"><span class="prompt">$</span> fim verify --baseline baseline.json
+Waiting for a baseline... create one above, tamper with a file, then click Verify.</div>
+      <div class="summary" id="summary" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:16px">How the real project works</h2>
+    <div class="how">
+      <p>The CLI walks a directory tree and hashes every file with <code>SHA-256</code> in chunks, so large files never need to fit in memory. The baseline is signed with an <code>HMAC</code> key — if anyone edits the baseline itself to hide a change, verification fails closed instead of trusting it.</p>
+      <p>Verification reports each file as unchanged, modified, missing, or new, emits machine-readable JSON, and returns script-friendly exit codes (<code>0</code> = clean, non-zero = tampering detected) so it drops straight into CI pipelines and cron jobs. Parallel hashing and a hash cache keep repeat scans fast, and watch mode re-verifies on change. The project is validated by 34 tests across a CI matrix.</p>
+      <p><a href="https://github.com/Nakshatraari/file-integrity-monitor" target="_blank" rel="noopener" style="color:var(--terra);font-weight:600">Read the source on GitHub ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2026 Nakshatra Aripineni · File Integrity Monitor demo</span>
+    <span><a href="../index.html#projects">← Back to portfolio</a></span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const SAMPLES = [
+  { name: "config.txt", content: "host=api.example.com\nport=8443\ndebug=false\n" },
+  { name: "users.csv", content: "id,name,role\n1,ada,admin\n2,grace,engineer\n3,alan,engineer\n" },
+  { name: "notes.md", content: "# Release notes\n- Ship v1.2 on Friday\n- Rotate API keys\n" }
+];
+let files = [];        // {id, name, content}
+let baseline = null;   // Map name -> sha256 hex
+let nextId = 1;
+
+const $ = id => document.getElementById(id);
+const fileList = $("fileList"), terminal = $("terminal"), summary = $("summary");
+
+function esc(s) {
+  return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+async function sha256(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function shortHash(h) { return h.slice(0, 16) + "…"; }
+
+function uniqueName(name) {
+  if (!files.some(f => f.name === name)) return name;
+  const dot = name.lastIndexOf(".");
+  const stem = dot > 0 ? name.slice(0, dot) : name;
+  const ext = dot > 0 ? name.slice(dot) : "";
+  let i = 2;
+  while (files.some(f => f.name === stem + " (" + i + ")" + ext)) i++;
+  return stem + " (" + i + ")" + ext;
+}
+
+function renderFiles() {
+  $("fileCount").textContent = files.length + (files.length === 1 ? " file" : " files") +
+    (baseline ? " · baseline active (" + baseline.size + " files)" : "");
+  if (!files.length) {
+    fileList.innerHTML = '<div class="empty">No files. Add one on the left — or reset the demo to restore the samples.</div>';
+    return;
+  }
+  fileList.innerHTML = files.map(f =>
+    '<div class="file-item" data-id="' + f.id + '">' +
+      '<div class="file-head"><span class="file-name">' + esc(f.name) + '</span>' +
+      '<button class="remove" type="button" data-remove="' + f.id + '">Remove</button></div>' +
+      '<textarea data-content="' + f.id + '" aria-label="Content of ' + esc(f.name) + '">' + esc(f.content) + '</textarea>' +
+      '<div class="file-hash" data-hash="' + f.id + '">sha256: computing…</div>' +
+    '</div>'
+  ).join("");
+  files.forEach(async f => {
+    const el = fileList.querySelector('[data-hash="' + f.id + '"]');
+    if (el) el.textContent = "sha256: " + shortHash(await sha256(f.content));
+  });
+}
+
+fileList.addEventListener("input", async e => {
+  const ta = e.target.closest("[data-content]");
+  if (!ta) return;
+  const f = files.find(x => x.id === Number(ta.dataset.content));
+  if (!f) return;
+  f.content = ta.value;
+  const el = fileList.querySelector('[data-hash="' + f.id + '"]');
+  if (el) el.textContent = "sha256: " + shortHash(await sha256(f.content));
+});
+fileList.addEventListener("click", e => {
+  const btn = e.target.closest("[data-remove]");
+  if (!btn) return;
+  files = files.filter(f => f.id !== Number(btn.dataset.remove));
+  renderFiles();
+});
+
+$("addBtn").addEventListener("click", () => {
+  let name = $("newName").value.trim();
+  if (!name) name = "untitled-" + nextId + ".txt";
+  files.push({ id: nextId++, name: uniqueName(name), content: $("newContent").value });
+  $("newName").value = ""; $("newContent").value = "";
+  renderFiles();
+});
+
+$("fileInput").addEventListener("change", async e => {
+  for (const file of e.target.files) {
+    const text = await file.text();
+    files.push({ id: nextId++, name: uniqueName(file.name), content: text });
+  }
+  e.target.value = "";
+  renderFiles();
+});
+
+$("baselineBtn").addEventListener("click", async () => {
+  if (!files.length) {
+    $("baselineStatus").textContent = "Add at least one file before creating a baseline.";
+    return;
+  }
+  baseline = new Map();
+  for (const f of files) baseline.set(f.name, await sha256(f.content));
+  $("verifyBtn").disabled = false;
+  $("baselineStatus").textContent = "Baseline created for " + baseline.size +
+    " file(s) at " + new Date().toLocaleTimeString() +
+    ". Now edit, remove, or add a file — then click Verify.";
+  terminal.innerHTML = '<span class="prompt">$</span> fim baseline --out baseline.json\n' +
+    Array.from(baseline.entries()).map(([n, h]) => "  " + esc(n) + "  sha256:" + shortHash(h)).join("\n") +
+    "\nBaseline written (" + baseline.size + " files). In the real CLI this file is HMAC-signed.";
+  summary.hidden = true;
+  renderFiles();
+});
+
+$("verifyBtn").addEventListener("click", async () => {
+  if (!baseline) return;
+  const current = new Map();
+  for (const f of files) current.set(f.name, await sha256(f.content));
+
+  const rows = [];
+  let ok = 0, modified = 0, missing = 0, added = 0;
+  for (const [name, baseHash] of baseline) {
+    if (!current.has(name)) {
+      missing++;
+      rows.push('<span class="st-missing">MISSING</span>   ' + esc(name) + "  (was sha256:" + shortHash(baseHash) + ")");
+    } else if (current.get(name) !== baseHash) {
+      modified++;
+      rows.push('<span class="st-modified">MODIFIED</span>  ' + esc(name) +
+        "\n           baseline sha256:" + shortHash(baseHash) +
+        "\n           current  sha256:" + shortHash(current.get(name)));
+    } else {
+      ok++;
+      rows.push('<span class="st-ok">OK</span>        ' + esc(name) + "  sha256:" + shortHash(baseHash));
+    }
+  }
+  for (const [name, hash] of current) {
+    if (!baseline.has(name)) {
+      added++;
+      rows.push('<span class="st-new">NEW</span>       ' + esc(name) + "  sha256:" + shortHash(hash) + "  (not in baseline)");
+    }
+  }
+
+  const clean = modified === 0 && missing === 0 && added === 0;
+  terminal.innerHTML = '<span class="prompt">$</span> fim verify --baseline baseline.json\n' + rows.join("\n");
+  summary.hidden = false;
+  summary.innerHTML = clean
+    ? "<b>All " + ok + " file(s) match the baseline.</b> No tampering detected." +
+      '<span class="exit exit-0">exit code 0</span>'
+    : "<b>Tampering detected:</b> " + modified + " modified, " + missing + " missing, " + added +
+      " new (" + ok + " unchanged). A CI job or cron script would fail on this result." +
+      '<span class="exit exit-1">exit code 1</span>';
+});
+
+$("resetBtn").addEventListener("click", () => {
+  files = SAMPLES.map(s => ({ id: nextId++, name: s.name, content: s.content }));
+  baseline = null;
+  $("verifyBtn").disabled = true;
+  $("baselineStatus").textContent = "No baseline yet. Create one, then change something and verify.";
+  terminal.innerHTML = '<span class="prompt">$</span> fim verify --baseline baseline.json\n' +
+    "Waiting for a baseline... create one above, tamper with a file, then click Verify.";
+  summary.hidden = true;
+  renderFiles();
+});
+
+files = SAMPLES.map(s => ({ id: nextId++, name: s.name, content: s.content }));
+renderFiles();
+</script>
+</body>
+</html>
