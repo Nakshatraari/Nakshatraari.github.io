@@ -364,6 +364,19 @@ footer a:hover{color:var(--peach)}
           </div>
         </div>
       </article>
+            <article class="card proj reveal" data-proj="finality">
+        <img class="proj-img" src="assets/finality.svg" alt="Finality preview">
+        <div class="proj-body">
+          <h3>Finality</h3>
+          <p class="sub">Transaction-Risk Backend · IBM SkillsBuild AI Lab</p>
+          <p>Production-grade Python/Java transaction-risk backend built at the IBM SkillsBuild AI Experiential Learning Lab — modular design patterns, scalable REST APIs, normalized PostgreSQL schemas, deployed via Docker/Kubernetes through agile sprints.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">REST APIs</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">Kubernetes</span></div>
+          <div class="proj-actions">
+            <a class="demo" href="demos/finality.html">Live Demo</a>
+            <a class="gh" href="https://github.com/Nakshatraari" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
       <article class="card proj reveal" data-proj="faze">
         <img class="proj-img" src="assets/faze-nexus.svg" alt="FAZE-NEXUS preview">
         <div class="proj-body">
@@ -539,7 +552,11 @@ tags:["HTML","CSS","JavaScript","Text-to-speech"],github:"https://github.com/Nak
 synapse:{kicker:"Developer Tools · Visualization",title:"Synapse",sub:"Interactive Code Architecture Visualizer",
 desc:"Reading raw code line by line is like navigating a city from a list of street addresses. Synapse parses source code into classes, functions, methods, interfaces, and imports, analyzes caller-callee hierarchies, and renders an interactive SVG mind map — 100% client-side with zero runtime dependencies.",
 bullets:["Real-time AST parsing across C++, TypeScript, JavaScript, Python, and Go","4 layout algorithms: hierarchical mindmap, force-directed network, clustered architecture, call-flow DAG","Spotlight mode, collapsible symbols, step-by-step execution call tracer","Cyclomatic complexity metrics and circular dependency detection","66 automated tests; export as PNG, SVG, or JSON"],
-tags:["JavaScript","AST Parsing","SVG","Graph Layouts","Zero Dependencies"],github:"https://github.com/Nakshatraari/Synapse",demo:"https://nakshatraari.github.io/Synapse/"}
+tags:["JavaScript","AST Parsing","SVG","Graph Layouts","Zero Dependencies"],github:"https://github.com/Nakshatraari/Synapse",demo:"https://nakshatraari.github.io/Synapse/"},
+finality:{kicker:"Backend · Fintech · IBM SkillsBuild",title:"Finality",sub:"Transaction-Risk Backend",
+desc:"A production-grade transaction-risk backend architected at the IBM SkillsBuild AI Experiential Learning Lab (Oct–Dec 2026), scoring transactions for fraud risk behind scalable REST APIs.",
+bullets:["Python/Java backend built with modular design patterns","Scalable REST APIs over normalized PostgreSQL schemas","Deployed via Docker/Kubernetes","Shipped through GitFlow merge requests, rigorous code reviews, and technical docs across agile sprints"],
+tags:["Python","Java","REST APIs","PostgreSQL","Docker","Kubernetes"],github:"https://github.com/Nakshatraari",demo:"demos/finality.html"}
 };
 const modal=document.getElementById('modal');
 function openProj(key){const p=PROJECTS[key];if(!p)return;
