@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+<rect width="800" height="450" fill="#3a2a20"/>
+<rect x="70" y="55" width="660" height="340" rx="18" fill="#f8f3e8"/>
+<circle cx="105" cy="88" r="8" fill="#c97e56"/><circle cx="132" cy="88" r="8" fill="#e0a983"/><circle cx="159" cy="88" r="8" fill="#b8a58c"/>
+<rect x="70" y="108" width="660" height="2" fill="#e3d5ba"/>
+<rect x="120" y="140" width="360" height="62" rx="28" fill="#efe4cd"/><rect x="320" y="222" width="360" height="62" rx="28" fill="#c97e56"/><rect x="120" y="304" width="300" height="62" rx="28" fill="#efe4cd"/><circle cx="640" cy="160" r="34" fill="#3a2a20"/><text x="640" y="172" font-family="Arial" font-size="30" fill="#e0a983" text-anchor="middle">AI</text>
+<text x="400" y="432" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="600" fill="#f4ecdd" text-anchor="middle">Personality-Aware Companion</text>
+</svg>

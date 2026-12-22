@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+<rect width="800" height="450" fill="#2e2019"/>
+<rect x="70" y="55" width="660" height="340" rx="18" fill="#f8f3e8"/>
+<circle cx="105" cy="88" r="8" fill="#c97e56"/><circle cx="132" cy="88" r="8" fill="#e0a983"/><circle cx="159" cy="88" r="8" fill="#b8a58c"/>
+<rect x="70" y="108" width="660" height="2" fill="#e3d5ba"/>
+<polyline points="130,340 240,300 350,318 460,240 570,205 670,150" fill="none" stroke="#c97e56" stroke-width="10" stroke-linecap="round"/><rect x="115" y="300" width="58" height="70" rx="8" fill="#e3d5ba"/><rect x="220" y="265" width="58" height="105" rx="8" fill="#e3d5ba"/><rect x="325" y="280" width="58" height="90" rx="8" fill="#e3d5ba"/><rect x="430" y="220" width="58" height="150" rx="8" fill="#e3d5ba"/><rect x="535" y="185" width="58" height="185" rx="8" fill="#e3d5ba"/><rect x="640" y="145" width="58" height="225" rx="8" fill="#e3d5ba"/>
+<text x="400" y="432" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="600" fill="#f4ecdd" text-anchor="middle">Startup Finance Simulator</text>
+</svg>

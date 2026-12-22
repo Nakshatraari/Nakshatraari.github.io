@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+<rect width="800" height="450" fill="#2e2019"/>
+<rect x="70" y="55" width="660" height="340" rx="18" fill="#f8f3e8"/>
+<circle cx="105" cy="88" r="8" fill="#c97e56"/><circle cx="132" cy="88" r="8" fill="#e0a983"/><circle cx="159" cy="88" r="8" fill="#b8a58c"/>
+<rect x="70" y="108" width="660" height="2" fill="#e3d5ba"/>
+<rect x="120" y="140" width="520" height="42" rx="10" fill="#efe4cd"/><circle cx="148" cy="161" r="11" fill="#c97e56"/><rect x="175" y="153" width="330" height="14" rx="7" fill="#b8a58c"/><rect x="120" y="198" width="520" height="42" rx="10" fill="#efe4cd"/><circle cx="148" cy="219" r="11" fill="#c97e56"/><rect x="175" y="211" width="330" height="14" rx="7" fill="#b8a58c"/><rect x="120" y="256" width="520" height="42" rx="10" fill="#efe4cd"/><circle cx="148" cy="277" r="11" fill="#c97e56"/><rect x="175" y="269" width="330" height="14" rx="7" fill="#b8a58c"/><rect x="120" y="314" width="520" height="42" rx="10" fill="#efe4cd"/><circle cx="148" cy="335" r="11" fill="#c97e56"/><rect x="175" y="327" width="330" height="14" rx="7" fill="#b8a58c"/><rect x="560" y="140" width="110" height="42" rx="21" fill="#b96f45"/><text x="615" y="168" font-family="Arial" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">P1 · SLA</text>
+<text x="400" y="432" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="600" fill="#f4ecdd" text-anchor="middle">Ticket Triage Dashboard</text>
+</svg>

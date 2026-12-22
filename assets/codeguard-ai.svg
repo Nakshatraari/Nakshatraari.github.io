@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+<rect width="800" height="450" fill="#241812"/>
+<rect x="70" y="55" width="660" height="340" rx="18" fill="#f8f3e8"/>
+<circle cx="105" cy="88" r="8" fill="#c97e56"/><circle cx="132" cy="88" r="8" fill="#e0a983"/><circle cx="159" cy="88" r="8" fill="#b8a58c"/>
+<rect x="70" y="108" width="660" height="2" fill="#e3d5ba"/>
+<rect x="150" y="150" width="420" height="16" rx="8" fill="#b8a58c"/><rect x="150" y="192" width="340" height="16" rx="8" fill="#b8a58c"/><rect x="150" y="234" width="470" height="16" rx="8" fill="#b96f45"/><rect x="150" y="276" width="300" height="16" rx="8" fill="#b8a58c"/><rect x="150" y="318" width="390" height="16" rx="8" fill="#b8a58c"/><circle cx="640" cy="330" r="42" fill="#2e2019"/><text x="640" y="345" font-family="Arial" font-size="34" font-weight="700" fill="#e0a983" text-anchor="middle">!</text>
+<text x="400" y="432" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="600" fill="#f4ecdd" text-anchor="middle">Code Security Scan</text>
+</svg>

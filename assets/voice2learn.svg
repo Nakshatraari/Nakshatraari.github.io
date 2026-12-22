@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+<rect width="800" height="450" fill="#33241a"/>
+<rect x="70" y="55" width="660" height="340" rx="18" fill="#f8f3e8"/>
+<circle cx="105" cy="88" r="8" fill="#c97e56"/><circle cx="132" cy="88" r="8" fill="#e0a983"/><circle cx="159" cy="88" r="8" fill="#b8a58c"/>
+<rect x="70" y="108" width="660" height="2" fill="#e3d5ba"/>
+<circle cx="180" cy="265" r="34" fill="#c97e56"/><circle cx="400" cy="175" r="34" fill="#e0a983"/><circle cx="400" cy="355" r="34" fill="#b8a58c"/><circle cx="625" cy="175" r="34" fill="#3a2a20"/><circle cx="625" cy="355" r="34" fill="#c97e56"/><path d="M214 250 L366 190 M214 282 L366 340 M434 175 L591 175 M434 355 L591 355" stroke="#b8a58c" stroke-width="8"/>
+<text x="400" y="432" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="600" fill="#f4ecdd" text-anchor="middle">Branching Story Builder</text>
+</svg>

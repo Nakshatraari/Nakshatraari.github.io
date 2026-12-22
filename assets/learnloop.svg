@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+<rect width="800" height="450" fill="#3a2a20"/>
+<rect x="70" y="55" width="660" height="340" rx="18" fill="#f8f3e8"/>
+<circle cx="105" cy="88" r="8" fill="#c97e56"/><circle cx="132" cy="88" r="8" fill="#e0a983"/><circle cx="159" cy="88" r="8" fill="#b8a58c"/>
+<rect x="70" y="108" width="660" height="2" fill="#e3d5ba"/>
+<rect x="120" y="150" width="430" height="24" rx="12" fill="#c97e56" opacity="1.0"/><rect x="120" y="196" width="520" height="24" rx="12" fill="#c97e56" opacity="0.84"/><rect x="120" y="242" width="360" height="24" rx="12" fill="#c97e56" opacity="0.6799999999999999"/><rect x="120" y="288" width="470" height="24" rx="12" fill="#c97e56" opacity="0.52"/><circle cx="650" cy="320" r="46" fill="none" stroke="#c97e56" stroke-width="14"/><text x="650" y="332" font-family="Arial" font-size="30" font-weight="700" fill="#2b1d14" text-anchor="middle">86%</text>
+<text x="400" y="432" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="600" fill="#f4ecdd" text-anchor="middle">Skill-Gap Roadmap</text>
+</svg>
