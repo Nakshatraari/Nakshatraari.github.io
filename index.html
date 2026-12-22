@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f4ecdd; --bg-2:#ece0cb; --paper:#fbf7ec;
@@ -30,7 +30,7 @@ a{color:inherit;text-decoration:none}
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(244,236,221,.85);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-family:'Fraunces',serif;font-size:1.25rem}
+.logo{font-family:'Inter',sans-serif;font-size:1.25rem}
 .logo em{color:var(--terra);font-style:italic}
 .nav-links{display:flex;gap:32px;font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;font-weight:500}
 .nav-links a{opacity:.7;transition:.25s}
@@ -40,13 +40,22 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);ba
 @media(max-width:820px){.nav-links a:not(.nav-cta){display:none}}
 
 /* hero — Drashti style intro */
-.hero{padding:170px 0 100px;text-align:center;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;left:50%;top:-260px;transform:translateX(-50%);width:820px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(201,126,86,.22),transparent 65%)}
+.hero{padding:150px 0 90px;background:var(--paper);border-bottom:1px solid var(--line)}
 .hero .eyebrow{font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;color:var(--terra);font-weight:600;position:relative}
-.hero h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(3.4rem,9vw,6.6rem);line-height:1.04;margin:24px 0 30px;position:relative}
+.hero h1{font-family:'Inter',sans-serif;font-weight:700;letter-spacing:-.02em;font-size:clamp(2.8rem,6.5vw,4.6rem);line-height:1.08;margin:18px 0 14px;position:relative}
+.hero .role{font-size:1.3rem;font-weight:500;color:var(--terra);margin-bottom:22px}
+.hero-grid{display:grid;grid-template-columns:1.6fr .9fr;gap:56px;align-items:start}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.info-box{background:var(--dark-2);color:var(--bg);border-radius:10px;padding:32px}
+.info-box h3{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--peach);margin-bottom:16px}
+.info-box ul{list-style:none}
+.info-box li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line-light);font-size:.94rem}
+.info-box li span{color:var(--sand)}
+.info-box li b{font-weight:500;text-align:right}
 .hero h1 em{font-style:italic;color:var(--terra)}
-.hero p.lede{max-width:760px;margin:0 auto;font-size:1.08rem;color:#57493a;position:relative}
-.hero-actions{display:flex;gap:14px;margin-top:42px;flex-wrap:wrap;justify-content:center;position:relative}
+.hero p.lede{max-width:640px;font-size:1.08rem;color:#57493a;position:relative}
+.hero-actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;position:relative}
+.contact .hero-actions{justify-content:center}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 30px;border-radius:999px;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;transition:.25s;border:1px solid transparent}
 .btn-solid{background:var(--dark);color:var(--bg)}
 .btn-solid:hover{background:var(--terra);color:var(--paper);transform:translateY(-2px)}
@@ -60,7 +69,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);ba
 section{padding:96px 0}
 section.alt{background:var(--bg-2)}
 .sec-head{text-align:center;margin-bottom:56px}
-.sec-head h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2.5rem,5.5vw,3.7rem);line-height:1.1}
+.sec-head h2{font-family:'Inter',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:clamp(2.5rem,5.5vw,3.7rem);line-height:1.1}
 .sec-head h2 em{font-style:italic;color:var(--terra)}
 .sec-head p{margin-top:14px;color:var(--muted);font-size:1rem}
 
@@ -71,8 +80,8 @@ section.alt{background:var(--bg-2)}
 /* experience */
 .xp-list{display:grid;gap:24px}
 .xp-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline}
-.xp-role{font-family:'Fraunces',serif;font-weight:400;font-size:1.65rem;line-height:1.25}
-.xp-org{color:var(--peach);font-family:'Fraunces',serif;font-style:italic;font-size:1.08rem;margin-top:4px}
+.xp-role{font-family:'Inter',sans-serif;font-weight:400;font-size:1.65rem;line-height:1.25}
+.xp-org{color:var(--peach);font-family:'Inter',sans-serif;font-style:italic;font-size:1.08rem;margin-top:4px}
 .xp-meta{text-align:right;font-size:.86rem;color:var(--sand);letter-spacing:.06em}
 @media(max-width:640px){.xp-meta{text-align:left}}
 .xp ul{margin:20px 0 0 20px;color:#e2d5ba;font-size:.97rem}
@@ -87,11 +96,11 @@ section.alt{background:var(--bg-2)}
 .proj{cursor:pointer;transition:.35s;display:flex;flex-direction:column}
 .proj:hover{transform:translateY(-6px);background:var(--dark-3)}
 .proj .kicker{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--peach);font-weight:600}
-.proj h3{font-family:'Fraunces',serif;font-weight:400;font-size:2.1rem;margin:13px 0 4px;line-height:1.12}
-.proj .sub{font-family:'Fraunces',serif;font-style:italic;color:var(--sand)}
+.proj h3{font-family:'Inter',sans-serif;font-weight:400;font-size:2.1rem;margin:13px 0 4px;line-height:1.12}
+.proj .sub{font-family:'Inter',sans-serif;font-style:italic;color:var(--sand)}
 .proj p{margin-top:16px;color:#e2d5ba;font-size:.97rem}
 .proj .metrics{display:flex;gap:32px;margin-top:24px;flex-wrap:wrap}
-.proj .metrics .n{font-family:'Fraunces',serif;font-size:1.65rem;color:var(--peach);line-height:1}
+.proj .metrics .n{font-family:'Inter',sans-serif;font-size:1.65rem;color:var(--peach);line-height:1}
 .proj .metrics .l{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--sand);margin-top:5px}
 .proj .more{margin-top:auto;padding-top:26px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--peach)}
 .more-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
@@ -99,7 +108,7 @@ section.alt{background:var(--bg-2)}
 @media(max-width:540px){.more-grid{grid-template-columns:1fr}}
 .more-card{background:var(--dark-2);color:var(--bg);border-radius:10px;padding:26px;transition:.3s;display:block;box-shadow:0 18px 38px rgba(43,29,20,.16)}
 .more-card:hover{transform:translateY(-4px);background:var(--dark-3)}
-.more-card h5{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:500}
+.more-card h5{font-family:'Inter',sans-serif;font-size:1.2rem;font-weight:500}
 .more-card p{font-size:.88rem;color:#d9cbb2;margin-top:8px}
 .more-card span{display:inline-block;margin-top:14px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--peach);font-weight:600}
 
@@ -108,8 +117,8 @@ section.alt{background:var(--bg-2)}
 .modal.open{display:flex}
 .modal-box{background:var(--dark-2);color:var(--bg);max-width:640px;width:100%;border-radius:12px;padding:46px 44px;max-height:86vh;overflow:auto;position:relative}
 .modal-box .kicker{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--peach);font-weight:600}
-.modal-box h3{font-family:'Fraunces',serif;font-weight:400;font-size:2.3rem;margin:12px 0 4px}
-.modal-box .sub{font-family:'Fraunces',serif;font-style:italic;color:var(--sand)}
+.modal-box h3{font-family:'Inter',sans-serif;font-weight:400;font-size:2.3rem;margin:12px 0 4px}
+.modal-box .sub{font-family:'Inter',sans-serif;font-style:italic;color:var(--sand)}
 .modal-box p{margin-top:18px;color:#e2d5ba}
 .modal-box ul{margin:16px 0 0 20px;color:#e2d5ba}
 .modal-box li{margin:7px 0}
@@ -122,7 +131,7 @@ section.alt{background:var(--bg-2)}
 /* skills */
 .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 @media(max-width:860px){.skill-grid{grid-template-columns:1fr}}
-.skill-card h3{font-family:'Fraunces',serif;font-weight:400;font-size:1.5rem;margin-bottom:20px}
+.skill-card h3{font-family:'Inter',sans-serif;font-weight:400;font-size:1.5rem;margin-bottom:20px}
 .skill-card h3 em{color:var(--peach);font-style:italic}
 .chips{display:flex;flex-wrap:wrap;gap:9px}
 .chip{padding:8px 16px;border-radius:999px;background:var(--dark-3);font-size:.88rem;color:#e6d9c0;transition:.25s;cursor:default}
@@ -132,12 +141,12 @@ section.alt{background:var(--bg-2)}
 .campus-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media(max-width:860px){.campus-grid{grid-template-columns:1fr}}
 .campus-card .when{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--peach);font-weight:600}
-.campus-card h3{font-family:'Fraunces',serif;font-weight:400;font-size:1.6rem;margin:12px 0 4px;line-height:1.25}
-.campus-card .org{color:var(--sand);font-style:italic;font-family:'Fraunces',serif}
+.campus-card h3{font-family:'Inter',sans-serif;font-weight:400;font-size:1.6rem;margin:12px 0 4px;line-height:1.25}
+.campus-card .org{color:var(--sand);font-style:italic;font-family:'Inter',sans-serif}
 .campus-card p{margin-top:15px;color:#e2d5ba;font-size:.96rem}
 .honors{margin-top:24px;display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start}
 @media(max-width:860px){.honors{grid-template-columns:1fr}}
-.honors h3{font-family:'Fraunces',serif;font-weight:300;font-size:2rem}
+.honors h3{font-family:'Inter',sans-serif;font-weight:600;font-size:2rem}
 .honors h3 em{color:var(--peach);font-style:italic}
 .honors ul{list-style:none}
 .honors li{padding:13px 0;border-top:1px solid var(--line-light);color:#e2d5ba;font-size:.97rem}
@@ -147,10 +156,10 @@ section.alt{background:var(--bg-2)}
 /* contact */
 .contact{text-align:center;padding:130px 0 90px;position:relative;overflow:hidden}
 .contact::before{content:"";position:absolute;left:50%;bottom:-340px;transform:translateX(-50%);width:760px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(201,126,86,.25),transparent 65%)}
-.contact h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2.8rem,7vw,5rem);line-height:1.08;position:relative}
+.contact h2{font-family:'Inter',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:clamp(2.8rem,7vw,5rem);line-height:1.08;position:relative}
 .contact h2 em{font-style:italic;color:var(--terra)}
 .contact p{max-width:600px;margin:22px auto 0;color:#57493a;position:relative}
-.contact .email{display:inline-block;margin-top:30px;font-family:'Fraunces',serif;font-size:clamp(1.2rem,3vw,1.7rem);color:var(--terra);border-bottom:1px solid transparent;position:relative}
+.contact .email{display:inline-block;margin-top:30px;font-family:'Inter',sans-serif;font-size:clamp(1.2rem,3vw,1.7rem);color:var(--terra);border-bottom:1px solid transparent;position:relative}
 .contact .email:hover{border-color:var(--terra)}
 .contact .hero-actions{position:relative}
 footer{background:var(--dark-2);color:var(--sand);padding:34px 0;font-size:.86rem}
@@ -170,25 +179,37 @@ footer a:hover{color:var(--peach)}
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
-      <a href="#campus">On Campus</a>
+      <a href="#leadership">Leadership</a>
       <a href="#contact">Contact</a>
-      <a class="nav-cta" href="resume.html">Résumé</a>
+      <a class="nav-cta" href="Nakshatra_Aripineni_Resume.pdf" target="_blank" rel="noopener">Resume</a>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
-    <p class="eyebrow">Full-Stack Developer &amp; AI Engineer</p>
-    <h1>I am <em>Nakshatra</em></h1>
-    <p class="lede">I'm a Computer Science student at UT Dallas and a full-stack developer who builds applied AI and production software end to end — React frontends, FastAPI and Django backends, data pipelines, and the CI/CD that keeps them honest. My work spans predictive modeling, transaction-risk systems, and platforms serving hundreds of organizations. Beyond tech, I mentor engineering students and I'm studying entrepreneurship alongside CS, building toward founding technology that solves meaningful problems.</p>
-    <div class="hero-actions">
-      <a class="btn btn-solid" href="#projects">View my work ↓</a>
-      <a class="btn btn-ghost" href="resume.html">Résumé</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/nakshatraaripineni" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn btn-ghost" href="https://github.com/Nakshatraari" target="_blank" rel="noopener">GitHub ↗</a>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Portfolio</p>
+      <h1>Nakshatra Aripineni</h1>
+      <p class="role">Full-Stack Developer &amp; AI Engineer</p>
+      <p class="lede">Computer Science student at UT Dallas. I build applied AI and production software end to end — React frontends, FastAPI and Django backends, data pipelines, and CI/CD. My experience includes predictive modeling, transaction-risk systems, research tooling, and a campus platform serving 400+ organizations.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#projects">View Projects</a>
+        <a class="btn btn-ghost" href="Nakshatra_Aripineni_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/nakshatraaripineni" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/Nakshatraari" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="status"><span class="status-dot"></span>Seeking Summer 2027 software engineering internships</p>
     </div>
-    <p class="status"><span class="status-dot"></span>Seeking Summer 2027 software engineering internships · Frisco, TX</p>
+    <aside class="info-box">
+      <h3>Quick Info</h3>
+      <ul>
+        <li><span>Education</span><b>B.S. Computer Science, UT Dallas</b></li>
+        <li><span>Location</span><b>Frisco, TX</b></li>
+        <li><span>Focus</span><b>Applied AI · Backend · Full-Stack</b></li>
+        <li><span>Email</span><b>nakshatraaripineni@gmail.com</b></li>
+      </ul>
+    </aside>
   </div>
 </header>
 
@@ -346,9 +367,9 @@ footer a:hover{color:var(--peach)}
   </div>
 </section>
 
-<section class="alt" id="campus">
+<section class="alt" id="leadership">
   <div class="wrap">
-    <div class="sec-head reveal"><h2>On Campus</h2><p>Leadership roles and community engagement</p></div>
+    <div class="sec-head reveal"><h2>Leadership</h2><p>Leadership roles and community engagement</p></div>
     <div class="campus-grid">
       <article class="card campus-card reveal">
         <p class="when">Sep 2026 – Dec 2026</p>
@@ -383,7 +404,7 @@ footer a:hover{color:var(--peach)}
       <a class="btn btn-solid" href="mailto:nakshatraaripineni@gmail.com">Email me</a>
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/nakshatraaripineni" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn btn-ghost" href="https://github.com/Nakshatraari" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn btn-ghost" href="resume.html">Résumé</a>
+      <a class="btn btn-ghost" href="Nakshatra_Aripineni_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
     </div>
   </div>
 </section>
