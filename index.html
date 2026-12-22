@@ -103,6 +103,15 @@ section.alt{background:var(--bg-2)}
 .proj .metrics .n{font-family:'Inter',sans-serif;font-size:1.65rem;color:var(--peach);line-height:1}
 .proj .metrics .l{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--sand);margin-top:5px}
 .proj .more{margin-top:auto;padding-top:26px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--peach)}
+.proj-actions{display:flex;gap:12px;margin-top:auto;padding-top:28px;flex-wrap:wrap}
+.proj-actions a{padding:11px 22px;border-radius:999px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;transition:.25s}
+.proj-actions .demo{background:var(--terra);color:var(--paper)}
+.proj-actions .demo:hover{background:var(--peach);color:var(--dark)}
+.proj-actions .gh{border:1px solid rgba(244,236,221,.4);color:var(--bg)}
+.proj-actions .gh:hover{border-color:var(--peach);color:var(--peach)}
+.proj .case{margin-top:18px}
+.proj .case h4{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--peach);margin:16px 0 5px}
+.proj .case p{margin-top:0;font-size:.94rem}
 .more-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
 @media(max-width:860px){.more-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.more-grid{grid-template-columns:1fr}}
@@ -205,6 +214,7 @@ footer a:hover{color:var(--peach)}
       <h3>Quick Info</h3>
       <ul>
         <li><span>Education</span><b>B.S. Computer Science, UT Dallas</b></li>
+        <li><span>Expected Graduation</span><b>May 2028</b></li>
         <li><span>Location</span><b>Frisco, TX</b></li>
         <li><span>Focus</span><b>Applied AI · Backend · Full-Stack</b></li>
         <li><span>Email</span><b>nakshatraaripineni@gmail.com</b></li>
@@ -283,66 +293,136 @@ footer a:hover{color:var(--peach)}
 
 <section class="alt" id="projects">
   <div class="wrap">
-    <div class="sec-head reveal"><h2>Projects</h2><p>Click on a project to view more details</p></div>
+    <div class="sec-head reveal"><h2>Projects</h2><p>Every project has a live demo you can try in your browser, plus the source on GitHub</p></div>
     <div class="proj-grid">
-      <article class="card proj reveal" data-proj="learnloop" tabindex="0" role="button" aria-label="LearnLoop AI details">
+      <article class="card proj reveal" data-proj="learnloop">
         <p class="kicker">Featured · Applied AI</p>
         <h3>LearnLoop AI</h3>
         <p class="sub">Full-stack skill-gap analyzer</p>
-        <p>Scores your readiness against a target role, finds the gaps, and sequences a prerequisite-aware, week-by-week study roadmap.</p>
-        <div class="metrics">
-          <div><div class="n">51</div><div class="l">Tests passing</div></div>
-          <div><div class="n">CI</div><div class="l">GitHub Actions</div></div>
-          <div><div class="n">Docker</div><div class="l">Containerized</div></div>
+        <div class="case">
+          <h4>The problem</h4><p>Students know the job they want but not the exact skills they are missing, or what order to learn them in.</p>
+          <h4>What I built</h4><p>A full-stack analyzer that scores readiness against a target role, identifies skill gaps, and sequences a prerequisite-aware, week-by-week study roadmap with progress tracking and a readiness-delta feedback loop.</p>
+          <h4>Result</h4><p>End-to-end product validated by 51 tests, CI, and Docker — React/TypeScript frontend linked to FastAPI services with a SQLite-backed roadmap engine.</p>
         </div>
+        <div class="metrics"><div><div class="n">51</div><div class="l">Tests passing</div></div><div><div class="n">CI</div><div class="l">GitHub Actions</div></div><div><div class="n">Docker</div><div class="l">Containerized</div></div></div>
         <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span class="tag">SQLite</span></div>
-        <p class="more">View details →</p>
+        <div class="proj-actions">
+          <a class="demo" href="demos/learnloop.html">Live Demo</a>
+          <a class="gh" href="https://github.com/Nakshatraari/learnloop-ai" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
       </article>
-      <article class="card proj reveal" data-proj="triage" tabindex="0" role="button" aria-label="Field Ticket Triage details">
+      <article class="card proj reveal" data-proj="triage">
         <p class="kicker">Backend · Systems</p>
         <h3>Field Ticket Triage</h3>
         <p class="sub">Support ticket triage API</p>
-        <p>Routes field-service tickets by priority, queue ownership, and SLA breach risk, with explainable, confidence-scored routing.</p>
-        <div class="metrics">
-          <div><div class="n">43</div><div class="l">Tests passing</div></div>
-          <div><div class="n">SLA</div><div class="l">Breach-risk routing</div></div>
-          <div><div class="n">Audit</div><div class="l">Full trail</div></div>
+        <div class="case">
+          <h4>The problem</h4><p>Field-service teams drown in tickets with no clear owner, priority, or warning before an SLA breach.</p>
+          <h4>What I built</h4><p>A FastAPI/SQLite triage API routing tickets by priority, queue ownership, and SLA breach risk — confidence-scored, explainable routing with duplicate detection, concurrency handling, audit logs, assignment/commenting workflows, and a live dashboard.</p>
+          <h4>Result</h4><p>Routing quality measured through 43 tests, CI, and Docker, with a full audit trail for every decision.</p>
         </div>
+        <div class="metrics"><div><div class="n">43</div><div class="l">Tests passing</div></div><div><div class="n">SLA</div><div class="l">Breach-risk routing</div></div><div><div class="n">Audit</div><div class="l">Full trail</div></div></div>
         <div class="tags"><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">Docker</span><span class="tag">CI</span></div>
-        <p class="more">View details →</p>
+        <div class="proj-actions">
+          <a class="demo" href="demos/field-ticket-triage.html">Live Demo</a>
+          <a class="gh" href="https://github.com/Nakshatraari/field-ticket-triage" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
       </article>
-      <article class="card proj reveal" data-proj="fim" tabindex="0" role="button" aria-label="File Integrity Monitor details">
+      <article class="card proj reveal" data-proj="fim">
         <p class="kicker">Security · Open Source</p>
         <h3>File Integrity Monitor</h3>
         <p class="sub">Tamper-evident security CLI</p>
-        <p>Detects tampering via chunked SHA-256 hashing, with HMAC-signed baselines that fail closed.</p>
-        <div class="metrics">
-          <div><div class="n">34</div><div class="l">Tests passing</div></div>
-          <div><div class="n">HMAC</div><div class="l">Signed baselines</div></div>
-          <div><div class="n">SHA-256</div><div class="l">Chunked hashing</div></div>
+        <div class="case">
+          <h4>The problem</h4><p>If files on a system are quietly modified, most tools never notice — and a tampered baseline can hide the attack.</p>
+          <h4>What I built</h4><p>An open-source Python CLI detecting tampering via chunked SHA-256 hashing of directory trees, with baselines secured by HMAC signatures that fail closed. Parallel hashing and caching for performance, watch mode, JSON reports, script-friendly exit codes.</p>
+          <h4>Result</h4><p>Validated by 34 tests across a CI matrix; baselines cannot be forged without the key.</p>
         </div>
+        <div class="metrics"><div><div class="n">34</div><div class="l">Tests passing</div></div><div><div class="n">HMAC</div><div class="l">Signed baselines</div></div><div><div class="n">SHA-256</div><div class="l">Chunked hashing</div></div></div>
         <div class="tags"><span class="tag">Python</span><span class="tag">Cryptography</span><span class="tag">CLI</span><span class="tag">CI matrix</span></div>
-        <p class="more">View details →</p>
+        <div class="proj-actions">
+          <a class="demo" href="demos/file-integrity-monitor.html">Live Demo</a>
+          <a class="gh" href="https://github.com/Nakshatraari/file-integrity-monitor" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
       </article>
-      <article class="card proj reveal" data-proj="streamrank" tabindex="0" role="button" aria-label="StreamRank details">
+      <article class="card proj reveal" data-proj="streamrank">
         <p class="kicker">ML Systems · In Progress</p>
         <h3>StreamRank</h3>
         <p class="sub">Real-time two-stage recommendation platform</p>
-        <p>Two-tower retrieval feeding a ranking stage, benchmarked honestly against a strong item-item baseline.</p>
-        <div class="metrics">
-          <div><div class="n">0.154</div><div class="l">Recall@100 vs 0.114</div></div>
-          <div><div class="n">67.6ms</div><div class="l">Serving p99</div></div>
-          <div><div class="n">14</div><div class="l">Tests</div></div>
+        <div class="case">
+          <h4>The problem</h4><p>Recommendation systems must retrieve the right items from a huge catalog and rank them in milliseconds — most student projects never measure either.</p>
+          <h4>What I built</h4><p>A production-minded two-stage recommender: two-tower retrieval feeding a ranking stage, benchmarked honestly against a strong item-item baseline and measured for serving latency.</p>
+          <h4>Result</h4><p>Two-tower Recall@100 of 0.154 vs 0.114 for the item-item baseline, with 67.6 ms serving p99 and 14 tests.</p>
         </div>
+        <div class="metrics"><div><div class="n">0.154</div><div class="l">Recall@100 vs 0.114</div></div><div><div class="n">67.6ms</div><div class="l">Serving p99</div></div><div><div class="n">14</div><div class="l">Tests</div></div></div>
         <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Two-tower retrieval</span><span class="tag">Ranking</span></div>
-        <p class="more">View details →</p>
+        <div class="proj-actions">
+          <a class="demo" href="demos/streamrank.html">Live Demo</a>
+          <a class="gh" href="https://github.com/Nakshatraari/streamrank" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
       </article>
-    </div>
-    <div class="more-grid reveal">
-      <a class="more-card" href="https://github.com/Nakshatraari/FAZE-NEXUS" target="_blank" rel="noopener"><h5>FAZE-NEXUS</h5><p>Personality-aware AI companion — React, Vite, FastAPI, Gemini, Supabase.</p><span>GitHub ↗</span></a>
-      <a class="more-card" href="https://github.com/Nakshatraari/codeguard-ai" target="_blank" rel="noopener"><h5>CodeGuard AI</h5><p>AI-powered multi-language code review and security analysis.</p><span>GitHub ↗</span></a>
-      <a class="more-card" href="https://github.com/Nakshatraari/BuildHerFinance" target="_blank" rel="noopener"><h5>BuildHer Finance</h5><p>Startup &amp; financial-literacy simulator — Best Business Innovation winner.</p><span>GitHub ↗</span></a>
-      <a class="more-card" href="https://github.com/Nakshatraari/Voice2Learn" target="_blank" rel="noopener"><h5>Voice2Learn</h5><p>Low-code storytelling platform — Best of Honors winner.</p><span>GitHub ↗</span></a>
+      <article class="card proj reveal" data-proj="faze">
+        <p class="kicker">AI Product · Full-Stack</p>
+        <h3>FAZE-NEXUS</h3>
+        <p class="sub">Personality-aware AI companion</p>
+        <div class="case">
+          <h4>The problem</h4><p>Chatbots feel generic — the same tone for every user and every mood, with no memory of who they are talking to.</p>
+          <h4>What I built</h4><p>A personality-aware AI companion with selectable personality modes, built with React and Vite on the frontend and FastAPI, the Google Gemini SDK, and Supabase behind it.</p>
+          <h4>Result</h4><p>A full-stack AI product spanning auth/data (Supabase), an LLM integration (Gemini), and a polished React interface.</p>
+        </div>
+        <div class="metrics"><div><div class="n">React</div><div class="l">+ Vite frontend</div></div><div><div class="n">Gemini</div><div class="l">LLM integration</div></div><div><div class="n">Supabase</div><div class="l">Data layer</div></div></div>
+        <div class="tags"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">FastAPI</span><span class="tag">Gemini</span><span class="tag">Supabase</span></div>
+        <div class="proj-actions">
+          <a class="demo" href="demos/faze-nexus.html">Live Demo</a>
+          <a class="gh" href="https://github.com/Nakshatraari/FAZE-NEXUS" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </article>
+      <article class="card proj reveal" data-proj="codeguard">
+        <p class="kicker">Developer Tools · AI</p>
+        <h3>CodeGuard AI</h3>
+        <p class="sub">Code review & security analysis</p>
+        <div class="case">
+          <h4>The problem</h4><p>Security flaws and code-quality issues slip through review, especially across multiple languages with different rules.</p>
+          <h4>What I built</h4><p>An AI-powered, multi-language code review and security analysis tool that scans code for vulnerabilities and quality issues and reports them with severity.</p>
+          <h4>Result</h4><p>Automated first-pass review that catches issues like hardcoded secrets and unsafe patterns before a human reviewer sees the code.</p>
+        </div>
+        <div class="metrics"><div><div class="n">Multi</div><div class="l">Language support</div></div><div><div class="n">Security</div><div class="l">Vulnerability checks</div></div><div><div class="n">AI</div><div class="l">Assisted review</div></div></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Static analysis</span><span class="tag">Security</span><span class="tag">AI</span></div>
+        <div class="proj-actions">
+          <a class="demo" href="demos/codeguard-ai.html">Live Demo</a>
+          <a class="gh" href="https://github.com/Nakshatraari/codeguard-ai" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </article>
+      <article class="card proj reveal" data-proj="buildher">
+        <p class="kicker">Hackathon Winner · EdTech</p>
+        <h3>BuildHer Finance</h3>
+        <p class="sub">Startup & financial-literacy simulator</p>
+        <div class="case">
+          <h4>The problem</h4><p>Teen girls in STEM rarely get hands-on exposure to running a business or managing money before college.</p>
+          <h4>What I built</h4><p>A startup and financial-literacy simulator where players make real business decisions — pricing, marketing, hiring, saving vs reinvesting — and see the consequences play out month by month.</p>
+          <h4>Result</h4><p>Winner, Best Business Innovation at the EmpowerHer Roseville Hackathon (Jul 2025).</p>
+        </div>
+        <div class="metrics"><div><div class="n">Winner</div><div class="l">Best Business Innovation</div></div><div><div class="n">EmpowerHer</div><div class="l">Roseville Hackathon</div></div><div><div class="n">Jul 2025</div><div class="l">Award date</div></div></div>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Simulation</span></div>
+        <div class="proj-actions">
+          <a class="demo" href="demos/buildher-finance.html">Live Demo</a>
+          <a class="gh" href="https://github.com/Nakshatraari/BuildHerFinance" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </article>
+      <article class="card proj reveal" data-proj="voice2learn">
+        <p class="kicker">Hackathon Winner · EdTech</p>
+        <h3>Voice2Learn</h3>
+        <p class="sub">Low-code storytelling platform</p>
+        <div class="case">
+          <h4>The problem</h4><p>Creating interactive, narrated stories usually requires coding skills that young learners do not have yet.</p>
+          <h4>What I built</h4><p>A low-code storytelling platform that lets users build branching, voice-narrated stories by making choices instead of writing code.</p>
+          <h4>Result</h4><p>Winner, Best of Honors at the CVHS Hackathon (Jul 2025).</p>
+        </div>
+        <div class="metrics"><div><div class="n">Winner</div><div class="l">Best of Honors</div></div><div><div class="n">CVHS</div><div class="l">Hackathon</div></div><div><div class="n">Jul 2025</div><div class="l">Award date</div></div></div>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Text-to-speech</span></div>
+        <div class="proj-actions">
+          <a class="demo" href="demos/voice2learn.html">Live Demo</a>
+          <a class="gh" href="https://github.com/Nakshatraari/Voice2Learn" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -425,7 +505,7 @@ footer a:hover{color:var(--peach)}
     <p id="mDesc"></p>
     <ul id="mBullets"></ul>
     <div class="tags" id="mTags"></div>
-    <div class="modal-links"><a id="mGithub" href="#" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+    <div class="modal-links"><a id="mDemo" href="#">Live Demo</a><a id="mGithub" href="#" target="_blank" rel="noopener">View on GitHub ↗</a></div>
   </div>
 </div>
 
@@ -434,19 +514,35 @@ const PROJECTS={
 learnloop:{kicker:"Featured · Applied AI",title:"LearnLoop AI",sub:"Full-stack skill-gap analyzer",
 desc:"An applied-AI analyzer that scores your readiness against a target role, identifies the exact skill gaps, and sequences a prerequisite-aware, week-by-week study roadmap with progress tracking.",
 bullets:["React/TypeScript frontend linked to FastAPI services","SQLite-backed roadmaps with prerequisite-aware sequencing","Assessment history and readiness-delta feedback loop","Validated by 51 tests, CI, and Docker"],
-tags:["React","TypeScript","FastAPI","SQLite","Docker"],github:"https://github.com/Nakshatraari/learnloop-ai"},
+tags:["React","TypeScript","FastAPI","SQLite","Docker"],github:"https://github.com/Nakshatraari/learnloop-ai",demo:\"demos/learnloop.html\"},
 triage:{kicker:"Backend · Systems",title:"Field Ticket Triage",sub:"Support ticket triage API",
 desc:"A FastAPI/SQLite triage API that routes field-service tickets by priority, queue ownership, and SLA breach risk — with confidence-scored, explainable routing decisions.",
 bullets:["Duplicate detection, concurrency handling, and full audit logs","Assignment and commenting workflows with a live dashboard","Routing quality measured through 43 tests, CI, and Docker"],
-tags:["FastAPI","SQLite","Docker","CI"],github:"https://github.com/Nakshatraari/field-ticket-triage"},
+tags:["FastAPI","SQLite","Docker","CI"],github:"https://github.com/Nakshatraari/field-ticket-triage",demo:\"demos/field-ticket-triage.html\"},
 fim:{kicker:"Security · Open Source",title:"File Integrity Monitor",sub:"Tamper-evident security CLI",
 desc:"An open-source Python security CLI that detects tampering via chunked SHA-256 hashing of directory trees, with baselines secured by HMAC signatures that fail closed.",
 bullets:["Parallel hashing and caching for performance","Watch mode, JSON reports, script-friendly exit codes","Validated by 34 tests across a CI matrix"],
-tags:["Python","Cryptography","CLI","CI matrix"],github:"https://github.com/Nakshatraari/file-integrity-monitor"},
+tags:["Python","Cryptography","CLI","CI matrix"],github:"https://github.com/Nakshatraari/file-integrity-monitor",demo:\"demos/file-integrity-monitor.html\"},
 streamrank:{kicker:"ML Systems · In Progress",title:"StreamRank",sub:"Real-time two-stage recommendation platform",
 desc:"A production-minded recommender: two-tower retrieval feeding a ranking stage, benchmarked honestly against a strong item-item baseline and measured for serving latency.",
 bullets:["Two-tower Recall@100 of 0.154 vs 0.114 item-item baseline","Serving p99 latency of 67.6 ms","14 tests covering retrieval and ranking logic"],
-tags:["Python","PyTorch","Two-tower retrieval","Ranking"],github:"https://github.com/Nakshatraari/streamrank"}
+tags:["Python","PyTorch","Two-tower retrieval","Ranking"],github:"https://github.com/Nakshatraari/streamrank",demo:\"demos/streamrank.html\"},
+faze:{kicker:"AI Product · Full-Stack",title:"FAZE-NEXUS",sub:"Personality-aware AI companion",
+desc:"A personality-aware AI companion with selectable personality modes, built with React and Vite on the frontend and FastAPI, the Google Gemini SDK, and Supabase behind it.",
+bullets:["Selectable personality modes that change tone and behavior","React + Vite frontend, FastAPI backend","Google Gemini SDK for responses, Supabase for data"],
+tags:["React","Vite","FastAPI","Gemini","Supabase"],github:"https://github.com/Nakshatraari/FAZE-NEXUS",demo:"demos/faze-nexus.html"},
+codeguard:{kicker:"Developer Tools · AI",title:"CodeGuard AI",sub:"Code review & security analysis",
+desc:"An AI-powered, multi-language code review and security analysis tool that scans code for vulnerabilities and quality issues and reports them with severity.",
+bullets:["Multi-language static checks","Flags hardcoded secrets, unsafe patterns, and quality issues","Severity-ranked findings with line numbers"],
+tags:["Python","Static analysis","Security","AI"],github:"https://github.com/Nakshatraari/codeguard-ai",demo:"demos/codeguard-ai.html"},
+buildher:{kicker:"Hackathon Winner · EdTech",title:"BuildHer Finance",sub:"Startup & financial-literacy simulator",
+desc:"A startup and financial-literacy simulator for teen girls in STEM: make pricing, marketing, hiring, and saving decisions and watch the business play out month by month.",
+bullets:["Winner, Best Business Innovation — EmpowerHer Roseville Hackathon","Decision-driven simulation with cash, revenue, and customer tracking","Designed to teach financial literacy through play"],
+tags:["HTML","CSS","JavaScript","Simulation"],github:"https://github.com/Nakshatraari/BuildHerFinance",demo:"demos/buildher-finance.html"},
+voice2learn:{kicker:"Hackathon Winner · EdTech",title:"Voice2Learn",sub:"Low-code storytelling platform",
+desc:"A low-code storytelling platform that lets users build branching, voice-narrated stories by making choices instead of writing code.",
+bullets:["Winner, Best of Honors — CVHS Hackathon","Branching story builder with no code required","Voice narration for accessibility and engagement"],
+tags:["HTML","CSS","JavaScript","Text-to-speech"],github:"https://github.com/Nakshatraari/Voice2Learn",demo:"demos/voice2learn.html"}
 };
 const modal=document.getElementById('modal');
 function openProj(key){const p=PROJECTS[key];if(!p)return;
@@ -456,11 +552,11 @@ document.getElementById('mSub').textContent=p.sub;
 document.getElementById('mDesc').textContent=p.desc;
 document.getElementById('mBullets').innerHTML=p.bullets.map(b=>'<li>'+b+'</li>').join('');
 document.getElementById('mTags').innerHTML=p.tags.map(t=>'<span class="tag">'+t+'</span>').join('');
-document.getElementById('mGithub').href=p.github;
+document.getElementById('mGithub').href=p.github;document.getElementById('mDemo').href=p.demo;
 modal.classList.add('open');document.body.style.overflow='hidden';}
 function closeProj(){modal.classList.remove('open');document.body.style.overflow='';}
 document.querySelectorAll('.proj').forEach(el=>{
-el.addEventListener('click',()=>openProj(el.dataset.proj));
+el.addEventListener('click',e=>{if(e.target.closest('a'))return;openProj(el.dataset.proj);});
 el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProj(el.dataset.proj);}});});
 document.getElementById('modalClose').addEventListener('click',closeProj);
 modal.addEventListener('click',e=>{if(e.target===modal)closeProj();});
