@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+<rect width="800" height="450" fill="#2e2019"/>
+<rect x="90" y="60" width="620" height="330" rx="18" fill="#f8f3e8"/>
+<circle cx="125" cy="92" r="8" fill="#c97e56"/><circle cx="152" cy="92" r="8" fill="#e0a983"/><circle cx="179" cy="92" r="8" fill="#b8a58c"/>
+<rect x="90" y="112" width="620" height="2" fill="#e3d5ba"/>
+<rect x="140" y="150" width="520" height="34" rx="9" fill="#efe4cd"/><rect x="140" y="202" width="520" height="34" rx="9" fill="#efe4cd"/><rect x="140" y="254" width="520" height="34" rx="9" fill="#efe4cd"/>
+<circle cx="618" cy="167" r="11" fill="#7d9b6a"/><circle cx="618" cy="219" r="11" fill="#e0a983"/><circle cx="618" cy="271" r="11" fill="#c9503c"/>
+<rect x="165" y="161" width="240" height="13" rx="6" fill="#b8a58c"/><rect x="165" y="213" width="310" height="13" rx="6" fill="#b8a58c"/><rect x="165" y="265" width="200" height="13" rx="6" fill="#b8a58c"/>
+<rect x="140" y="318" width="520" height="20" rx="10" fill="#e3d5ba"/><rect x="140" y="318" width="350" height="20" rx="10" fill="#c97e56"/>
+<text x="400" y="432" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="600" fill="#f4ecdd" text-anchor="middle">Transaction Risk Scoring</text>
+</svg>
